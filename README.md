@@ -28,6 +28,7 @@ Every line should start with `ok` or `pass`.
 ## Documents
 
 - [Architecture v1.2](docs/architecture/trust-graph-v1.2.md)
+- [Decision records](docs/adr/README.md)
 - [Phase 0 plan](docs/phases/phase-0-plan.md)
 - [Milestone notes](docs/phases/milestones/)
 
