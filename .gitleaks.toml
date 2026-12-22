@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+# A canary that no real provider uses. It lets us prove the scan can fail
+# without ever committing something that looks like a real credential.
+[[rules]]
+id = "trust-graph-canary"
+description = "Trust Graph secret-scan canary"
+regex = '''TG-CANARY-[a-z0-9]{16}'''
+keywords = ["tg-canary"]

@@ -1,0 +1,14 @@
+# Build output
+build/
+bin/
+obj/
+node_modules/
+__pycache__/
+
+# Secrets never belong in the repository
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+secrets/
