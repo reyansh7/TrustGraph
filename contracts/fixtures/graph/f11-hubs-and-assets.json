@@ -1,0 +1,398 @@
+{
+  "name": "F11 hubs and assets",
+  "description": "D can be marked as a hub; m6 uses a second asset.",
+  "legend": {
+    "0192f0c1-7a10-7000-8000-00000000000a": "A",
+    "0192f0c1-7a10-7000-8000-00000000000b": "B",
+    "0192f0c1-7a10-7000-8000-00000000000c": "C",
+    "0192f0c1-7a10-7000-8000-00000000000d": "D",
+    "0192f0c1-7a10-7000-8000-00000000000e": "E",
+    "0192f0c1-7a10-7001-8000-000000000001": "m1",
+    "0192f0c1-7a10-7001-8000-000000000002": "m2",
+    "0192f0c1-7a10-7001-8000-000000000003": "m3",
+    "0192f0c1-7a10-7001-8000-000000000004": "m4",
+    "0192f0c1-7a10-7001-8000-000000000005": "m5",
+    "0192f0c1-7a10-7001-8000-000000000006": "m6"
+  },
+  "events": [
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000001",
+      "streamId": "ledger",
+      "streamVersion": 1,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000001",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000a",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000b",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "100",
+        "occurredAt": "2027-01-01T10:00:00Z"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000002",
+      "streamId": "ledger",
+      "streamVersion": 2,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000002",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000b",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000c",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "100",
+        "occurredAt": "2027-01-01T11:00:00Z"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000003",
+      "streamId": "ledger",
+      "streamVersion": 3,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000003",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000c",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000a",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "100",
+        "occurredAt": "2027-01-01T12:00:00Z"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000004",
+      "streamId": "ledger",
+      "streamVersion": 4,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000004",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000a",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000d",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "100",
+        "occurredAt": "2027-01-01T10:30:00Z"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000005",
+      "streamId": "ledger",
+      "streamVersion": 5,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000005",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000d",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000c",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "100",
+        "occurredAt": "2027-01-01T10:45:00Z"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000006",
+      "streamId": "ledger",
+      "streamVersion": 6,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000006",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000c",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000d",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000003",
+        "amountBaseUnits": "100",
+        "occurredAt": "2027-01-01T13:00:00Z"
+      }
+    }
+  ],
+  "queries": [
+    {
+      "op": "path",
+      "view": {
+        "ledger": 6
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000a",
+      "target": "0192f0c1-7a10-7000-8000-00000000000c",
+      "mode": "temporal",
+      "maxHops": 6,
+      "expect": {
+        "path": [
+          "0192f0c1-7a10-7001-8000-000000000004",
+          "0192f0c1-7a10-7001-8000-000000000005"
+        ]
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "ledger": 6
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000a",
+      "target": "0192f0c1-7a10-7000-8000-00000000000c",
+      "mode": "temporal",
+      "maxHops": 6,
+      "hubs": [
+        "0192f0c1-7a10-7000-8000-00000000000d"
+      ],
+      "expect": {
+        "path": [
+          "0192f0c1-7a10-7001-8000-000000000001",
+          "0192f0c1-7a10-7001-8000-000000000002"
+        ]
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "ledger": 6
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000a",
+      "target": "0192f0c1-7a10-7000-8000-00000000000c",
+      "mode": "temporal",
+      "maxHops": 6,
+      "hubs": [
+        "0192f0c1-7a10-7000-8000-00000000000d"
+      ],
+      "flags": [
+        "EXPAND_HUBS"
+      ],
+      "expect": {
+        "path": [
+          "0192f0c1-7a10-7001-8000-000000000004",
+          "0192f0c1-7a10-7001-8000-000000000005"
+        ]
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "ledger": 6
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000a",
+      "target": "0192f0c1-7a10-7000-8000-00000000000c",
+      "mode": "temporal",
+      "maxHops": 6,
+      "hubs": [
+        "0192f0c1-7a10-7000-8000-00000000000a",
+        "0192f0c1-7a10-7000-8000-00000000000c"
+      ],
+      "expect": {
+        "path": [
+          "0192f0c1-7a10-7001-8000-000000000004",
+          "0192f0c1-7a10-7001-8000-000000000005"
+        ]
+      }
+    },
+    {
+      "op": "cycles",
+      "view": {
+        "ledger": 6
+      },
+      "account": "0192f0c1-7a10-7000-8000-00000000000a",
+      "maxLength": 6,
+      "windowUs": 86400000000,
+      "toleranceBps": null,
+      "expect": {
+        "cycles": [
+          [
+            "0192f0c1-7a10-7001-8000-000000000001",
+            "0192f0c1-7a10-7001-8000-000000000002",
+            "0192f0c1-7a10-7001-8000-000000000003"
+          ],
+          [
+            "0192f0c1-7a10-7001-8000-000000000004",
+            "0192f0c1-7a10-7001-8000-000000000005",
+            "0192f0c1-7a10-7001-8000-000000000003"
+          ]
+        ]
+      }
+    },
+    {
+      "op": "cycles",
+      "view": {
+        "ledger": 6
+      },
+      "account": "0192f0c1-7a10-7000-8000-00000000000a",
+      "maxLength": 6,
+      "windowUs": 86400000000,
+      "toleranceBps": null,
+      "hubs": [
+        "0192f0c1-7a10-7000-8000-00000000000d"
+      ],
+      "expect": {
+        "cycles": [
+          [
+            "0192f0c1-7a10-7001-8000-000000000001",
+            "0192f0c1-7a10-7001-8000-000000000002",
+            "0192f0c1-7a10-7001-8000-000000000003"
+          ]
+        ]
+      }
+    },
+    {
+      "op": "cycles",
+      "view": {
+        "ledger": 6
+      },
+      "account": "0192f0c1-7a10-7000-8000-00000000000d",
+      "maxLength": 6,
+      "windowUs": 86400000000,
+      "toleranceBps": null,
+      "hubs": [
+        "0192f0c1-7a10-7000-8000-00000000000d"
+      ],
+      "expect": {
+        "cycles": [
+          [
+            "0192f0c1-7a10-7001-8000-000000000004",
+            "0192f0c1-7a10-7001-8000-000000000005",
+            "0192f0c1-7a10-7001-8000-000000000003"
+          ]
+        ]
+      }
+    },
+    {
+      "op": "cycles",
+      "view": {
+        "ledger": 6
+      },
+      "account": "0192f0c1-7a10-7000-8000-00000000000d",
+      "maxLength": 6,
+      "windowUs": 86400000000,
+      "toleranceBps": null,
+      "expect": {
+        "cycles": [
+          [
+            "0192f0c1-7a10-7001-8000-000000000004",
+            "0192f0c1-7a10-7001-8000-000000000005",
+            "0192f0c1-7a10-7001-8000-000000000003"
+          ]
+        ]
+      }
+    },
+    {
+      "op": "cycles",
+      "view": {
+        "ledger": 6
+      },
+      "account": "0192f0c1-7a10-7000-8000-00000000000a",
+      "maxLength": 6,
+      "windowUs": 86400000000,
+      "toleranceBps": null,
+      "maxPaths": 1,
+      "expect": {
+        "cycles": [
+          [
+            "0192f0c1-7a10-7001-8000-000000000001",
+            "0192f0c1-7a10-7001-8000-000000000002",
+            "0192f0c1-7a10-7001-8000-000000000003"
+          ]
+        ],
+        "limitsHit": [
+          "PATHS"
+        ]
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "ledger": 6
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000c",
+      "target": "0192f0c1-7a10-7000-8000-00000000000d",
+      "mode": "static",
+      "maxHops": 6,
+      "assetId": "0192f0c1-7a10-7002-8000-000000000003",
+      "expect": {
+        "path": [
+          "0192f0c1-7a10-7001-8000-000000000006"
+        ]
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "ledger": 6
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000a",
+      "target": "0192f0c1-7a10-7000-8000-00000000000c",
+      "mode": "static",
+      "maxHops": 6,
+      "assetId": "0192f0c1-7a10-7002-8000-000000000003",
+      "expect": {
+        "path": null
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "ledger": 6
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000d",
+      "target": "0192f0c1-7a10-7000-8000-00000000000a",
+      "mode": "temporal",
+      "maxHops": 6,
+      "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+      "expect": {
+        "path": [
+          "0192f0c1-7a10-7001-8000-000000000005",
+          "0192f0c1-7a10-7001-8000-000000000003"
+        ]
+      }
+    },
+    {
+      "op": "cycles",
+      "view": {
+        "ledger": 6
+      },
+      "account": "0192f0c1-7a10-7000-8000-00000000000d",
+      "maxLength": 6,
+      "windowUs": 86400000000,
+      "toleranceBps": null,
+      "assetId": "0192f0c1-7a10-7002-8000-000000000003",
+      "expect": {
+        "cycles": []
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 6
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000c"
+      ],
+      "direction": "out",
+      "maxHops": 2,
+      "assetId": "0192f0c1-7a10-7002-8000-000000000003",
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000c",
+            "depth": 0
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000d",
+            "depth": 1
+          }
+        ],
+        "edges": [
+          "0192f0c1-7a10-7001-8000-000000000006"
+        ]
+      }
+    }
+  ]
+}

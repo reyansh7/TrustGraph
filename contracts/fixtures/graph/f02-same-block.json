@@ -1,0 +1,169 @@
+{
+  "name": "F02 same block",
+  "description": "e1 is tx0 log5, e2 is tx1 log9, e3 is tx0 log2.",
+  "legend": {
+    "c83a5429-c1ae-52fd-a179-8447c9818125": "A",
+    "5b936091-defa-5dde-a96a-64f7cbf6d1b5": "B",
+    "958e990c-bd41-5432-8048-7803414ec78d": "C",
+    "a64c5b6b-06be-534f-8014-53ae6358d7c2": "D",
+    "96a775b3-c745-5156-8b41-d684d63a9845": "E",
+    "9a54394a-4524-53f4-8f54-7c2ba4deb7bb": "e1",
+    "cc9c4fca-356e-5208-8a35-19bf24b8b632": "e2",
+    "0f5d4a43-0d87-5eb4-8dd8-727339d5ef42": "e3"
+  },
+  "events": [
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000001",
+      "streamId": "chain:1",
+      "streamVersion": 1,
+      "type": "ChainSegmentApplied",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "retracted": [],
+        "added": [
+          {
+            "transferId": "9a54394a-4524-53f4-8f54-7c2ba4deb7bb",
+            "sourceAccountId": "c83a5429-c1ae-52fd-a179-8447c9818125",
+            "destinationAccountId": "5b936091-defa-5dde-a96a-64f7cbf6d1b5",
+            "assetId": "0192f0c1-7a10-7002-8000-000000000002",
+            "amountBaseUnits": "10",
+            "occurredAt": "2027-01-01T10:00:00Z",
+            "chain": {
+              "chainId": 1,
+              "blockNumber": "100",
+              "blockHash": "0x11ca0af768e6842e8ebaaccd2e85b530d47dd3126198efcc773581c85759f965",
+              "transactionHash": "0x7f81ddcf30bea8b0003fe0cccd0c5d2497f65d888199ed791cc2a51e71c5695e",
+              "transactionIndex": 0,
+              "logIndex": 5
+            }
+          },
+          {
+            "transferId": "cc9c4fca-356e-5208-8a35-19bf24b8b632",
+            "sourceAccountId": "5b936091-defa-5dde-a96a-64f7cbf6d1b5",
+            "destinationAccountId": "958e990c-bd41-5432-8048-7803414ec78d",
+            "assetId": "0192f0c1-7a10-7002-8000-000000000002",
+            "amountBaseUnits": "10",
+            "occurredAt": "2027-01-01T10:00:00Z",
+            "chain": {
+              "chainId": 1,
+              "blockNumber": "100",
+              "blockHash": "0x11ca0af768e6842e8ebaaccd2e85b530d47dd3126198efcc773581c85759f965",
+              "transactionHash": "0xe699ccd49f6d3b1a099dd2773637f07a7d7ef016f3e51437bd7d108c01d535b5",
+              "transactionIndex": 1,
+              "logIndex": 9
+            }
+          },
+          {
+            "transferId": "0f5d4a43-0d87-5eb4-8dd8-727339d5ef42",
+            "sourceAccountId": "5b936091-defa-5dde-a96a-64f7cbf6d1b5",
+            "destinationAccountId": "a64c5b6b-06be-534f-8014-53ae6358d7c2",
+            "assetId": "0192f0c1-7a10-7002-8000-000000000002",
+            "amountBaseUnits": "10",
+            "occurredAt": "2027-01-01T10:00:00Z",
+            "chain": {
+              "chainId": 1,
+              "blockNumber": "100",
+              "blockHash": "0x11ca0af768e6842e8ebaaccd2e85b530d47dd3126198efcc773581c85759f965",
+              "transactionHash": "0x7f81ddcf30bea8b0003fe0cccd0c5d2497f65d888199ed791cc2a51e71c5695e",
+              "transactionIndex": 0,
+              "logIndex": 2
+            }
+          }
+        ],
+        "coverage": {
+          "added": [],
+          "retracted": []
+        },
+        "cursor": {
+          "blockNumber": "100",
+          "blockHash": "0x11ca0af768e6842e8ebaaccd2e85b530d47dd3126198efcc773581c85759f965"
+        }
+      }
+    }
+  ],
+  "queries": [
+    {
+      "op": "path",
+      "view": {
+        "chain:1": 1
+      },
+      "source": "c83a5429-c1ae-52fd-a179-8447c9818125",
+      "target": "958e990c-bd41-5432-8048-7803414ec78d",
+      "mode": "temporal",
+      "maxHops": 6,
+      "expect": {
+        "path": [
+          "9a54394a-4524-53f4-8f54-7c2ba4deb7bb",
+          "cc9c4fca-356e-5208-8a35-19bf24b8b632"
+        ]
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "chain:1": 1
+      },
+      "source": "c83a5429-c1ae-52fd-a179-8447c9818125",
+      "target": "a64c5b6b-06be-534f-8014-53ae6358d7c2",
+      "mode": "temporal",
+      "maxHops": 6,
+      "expect": {
+        "path": null
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "chain:1": 1
+      },
+      "source": "c83a5429-c1ae-52fd-a179-8447c9818125",
+      "target": "a64c5b6b-06be-534f-8014-53ae6358d7c2",
+      "mode": "static",
+      "maxHops": 6,
+      "expect": {
+        "path": [
+          "9a54394a-4524-53f4-8f54-7c2ba4deb7bb",
+          "0f5d4a43-0d87-5eb4-8dd8-727339d5ef42"
+        ]
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "chain:1": 1
+      },
+      "seeds": [
+        "c83a5429-c1ae-52fd-a179-8447c9818125"
+      ],
+      "direction": "out",
+      "maxHops": 2,
+      "expect": {
+        "nodes": [
+          {
+            "id": "c83a5429-c1ae-52fd-a179-8447c9818125",
+            "depth": 0
+          },
+          {
+            "id": "5b936091-defa-5dde-a96a-64f7cbf6d1b5",
+            "depth": 1
+          },
+          {
+            "id": "958e990c-bd41-5432-8048-7803414ec78d",
+            "depth": 2
+          },
+          {
+            "id": "a64c5b6b-06be-534f-8014-53ae6358d7c2",
+            "depth": 2
+          }
+        ],
+        "edges": [
+          "0f5d4a43-0d87-5eb4-8dd8-727339d5ef42",
+          "9a54394a-4524-53f4-8f54-7c2ba4deb7bb",
+          "cc9c4fca-356e-5208-8a35-19bf24b8b632"
+        ]
+      }
+    }
+  ]
+}

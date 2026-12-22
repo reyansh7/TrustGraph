@@ -1,0 +1,43 @@
+{
+  "name": "other-amount",
+  "description": "Must be rejected with REVERSAL_INVALID.",
+  "legend": {},
+  "events": [
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000001",
+      "streamId": "ledger",
+      "streamVersion": 1,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000001",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000a",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000b",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "100",
+        "occurredAt": "2027-01-01T10:00:00Z"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000002",
+      "streamId": "ledger",
+      "streamVersion": 2,
+      "type": "TransferReversed",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000002",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000b",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000a",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "99",
+        "occurredAt": "2027-01-01T11:00:00Z",
+        "reversesTransferId": "0192f0c1-7a10-7001-8000-000000000001"
+      }
+    }
+  ],
+  "queries": []
+}

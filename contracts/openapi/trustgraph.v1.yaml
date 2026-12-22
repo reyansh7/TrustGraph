@@ -1,0 +1,736 @@
+openapi: 3.1.0
+info:
+  title: Trust Graph API
+  version: "1.0.0"
+  summary: Ingestion and graph queries. Alerts, cases, policy and audit operations are added by later phases.
+  description: |
+    Money is a string of base units. Times are UTC with at most six fraction digits. See
+    docs/architecture/data-representation.md.
+
+    Browsers authenticate with a session cookie and send an antiforgery token on every unsafe request.
+    Machine clients send a bearer token. Every operation is denied unless the role named in
+    `x-required-role` is held. The one exception is named by `x-also-allowed-for-own-records`.
+
+    Every error is an RFC 9457 problem with a `traceId`.
+  license:
+    name: Apache-2.0
+    identifier: Apache-2.0
+servers:
+  - url: /
+security:
+  - bearerToken: []
+  - sessionCookie: []
+
+paths:
+  /api/v1/entities:
+    post:
+      operationId: createEntity
+      x-required-role: ingest
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/EntityCreate" }
+      responses:
+        "201":
+          description: Created. A repeated key returns this same response.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Created" }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "413": { $ref: "#/components/responses/TooLarge" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /api/v1/accounts:
+    post:
+      operationId: createAccount
+      x-required-role: ingest
+      description: Creates an off-chain account. Chain accounts are created by the indexer.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AccountCreate" }
+      responses:
+        "200":
+          description: This source system and external ID already name an account with the same content.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Created" }
+        "201":
+          description: Created. A repeated key returns this same response.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Created" }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "413": { $ref: "#/components/responses/TooLarge" }
+        "422": { $ref: "#/components/responses/Unprocessable" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /api/v1/relationships:
+    post:
+      operationId: createRelationship
+      x-required-role: ingest
+      description: Records an observation. Give `supersedesId` to correct an earlier one; nothing is overwritten.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RelationshipCreate" }
+      responses:
+        "201":
+          description: Created. A repeated key returns this same response.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RelationshipAccepted" }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "413": { $ref: "#/components/responses/TooLarge" }
+        "422": { $ref: "#/components/responses/Unprocessable" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /api/v1/transfers:
+    post:
+      operationId: createTransfer
+      x-required-role: ingest
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TransferCreate" }
+      responses:
+        "200":
+          description: This source system and external ID were already recorded with the same content. The original receipt is returned.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TransferAccepted" }
+        "201":
+          description: Recorded. A repeated key returns this same response.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TransferAccepted" }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "413": { $ref: "#/components/responses/TooLarge" }
+        "422": { $ref: "#/components/responses/Unprocessable" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /api/v1/transfers/batch:
+    post:
+      operationId: importTransfers
+      x-required-role: ingest
+      description: |
+        The whole request is refused with `400` when the body is not this object, `items` holds no item or more than
+        1000, or an item is not a JSON object. Otherwise each item is validated against `TransferCreate` on its own.
+        An item that fails is quarantined and the others are recorded. The receipt reports the counts and reasons.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TransferBatch" }
+      responses:
+        "202":
+          description: Processed. Read the receipt for the counts.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BatchAccepted" }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "413": { $ref: "#/components/responses/TooLarge" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /api/v1/transfers/{transferId}/reversals:
+    post:
+      operationId: reverseTransfer
+      x-required-role: ingest
+      description: Returns the whole amount of a ledger transfer. Amount, asset and accounts come from the original.
+      parameters:
+        - $ref: "#/components/parameters/TransferId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ReversalCreate" }
+      responses:
+        "200":
+          description: This source system and external ID were already recorded with the same content. The original receipt is returned.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ReversalAccepted" }
+        "201":
+          description: Recorded. A repeated key returns this same response.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ReversalAccepted" }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "413": { $ref: "#/components/responses/TooLarge" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /api/v1/transfers/{transferId}:
+    get:
+      operationId: getTransfer
+      x-required-role: analyst
+      parameters:
+        - $ref: "#/components/parameters/TransferId"
+      responses:
+        "200":
+          description: The transfer.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Transfer" }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /api/v1/receipts/{receiptId}:
+    get:
+      operationId: getReceipt
+      x-required-role: analyst
+      x-also-allowed-for-own-records: ingest
+      description: A client with the ingest role may also read the receipts of its own requests.
+      parameters:
+        - name: receiptId
+          in: path
+          required: true
+          schema: { $ref: "#/components/schemas/Uuid" }
+      responses:
+        "200":
+          description: What the request did.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Receipt" }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /api/v1/graph/neighborhood:
+    get:
+      operationId: getNeighborhood
+      x-required-role: analyst
+      parameters:
+        - name: seed
+          in: query
+          required: true
+          schema: { type: array, items: { $ref: "#/components/schemas/Uuid" }, minItems: 1, maxItems: 20 }
+        - name: direction
+          in: query
+          schema: { type: string, enum: [out, in, both], default: both }
+        - $ref: "#/components/parameters/MaxHops"
+        - name: maxNodes
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 500, default: 500 }
+        - name: maxEdges
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 2000, default: 2000 }
+        - $ref: "#/components/parameters/AssetId"
+        - $ref: "#/components/parameters/From"
+        - $ref: "#/components/parameters/To"
+        - $ref: "#/components/parameters/IncludeZero"
+        - $ref: "#/components/parameters/IncludeReversed"
+        - $ref: "#/components/parameters/ExpandHubs"
+        - $ref: "#/components/parameters/MinWatermark"
+      responses:
+        "200":
+          description: The accounts and transfers around the seeds.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Neighborhood" }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/EpochChanged" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+
+  /api/v1/graph/paths:
+    get:
+      operationId: findPaths
+      x-required-role: analyst
+      parameters:
+        - name: source
+          in: query
+          required: true
+          schema: { $ref: "#/components/schemas/Uuid" }
+        - name: target
+          in: query
+          required: true
+          schema: { $ref: "#/components/schemas/Uuid" }
+        - name: mode
+          in: query
+          schema: { type: string, enum: [static, temporal], default: temporal }
+        - $ref: "#/components/parameters/MaxHops"
+        - $ref: "#/components/parameters/AssetId"
+        - $ref: "#/components/parameters/From"
+        - $ref: "#/components/parameters/To"
+        - $ref: "#/components/parameters/IncludeZero"
+        - $ref: "#/components/parameters/IncludeReversed"
+        - $ref: "#/components/parameters/ExpandHubs"
+        - $ref: "#/components/parameters/MinWatermark"
+      responses:
+        "200":
+          description: At most one path. No path means none within the hop limit.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Paths" }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/EpochChanged" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+
+  /api/v1/graph/status:
+    get:
+      operationId: getGraphStatus
+      x-required-role: analyst
+      responses:
+        "200":
+          description: How far the graph has applied each stream.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/GraphStatus" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+
+components:
+  securitySchemes:
+    bearerToken:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-session
+
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, minLength: 1, maxLength: 200 }
+    TransferId:
+      name: transferId
+      in: path
+      required: true
+      schema: { $ref: "#/components/schemas/Uuid" }
+    MaxHops:
+      name: maxHops
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 6, default: 2 }
+    AssetId:
+      name: assetId
+      in: query
+      schema: { $ref: "#/components/schemas/Uuid" }
+    From:
+      name: from
+      in: query
+      description: Inclusive.
+      schema: { $ref: "#/components/schemas/Time" }
+    To:
+      name: to
+      in: query
+      description: Exclusive.
+      schema: { $ref: "#/components/schemas/Time" }
+    IncludeZero:
+      name: includeZero
+      in: query
+      schema: { type: boolean, default: false }
+    IncludeReversed:
+      name: includeReversed
+      in: query
+      schema: { type: boolean, default: false }
+    ExpandHubs:
+      name: expandHubs
+      in: query
+      schema: { type: boolean, default: false }
+    MinWatermark:
+      name: minWatermark
+      in: query
+      description: A watermarkToken from an earlier answer. The reply is at least this new, or 503.
+      schema: { type: string, maxLength: 400, pattern: "^[A-Za-z0-9_-]+(?![\\s\\S])" }
+
+  responses:
+    Invalid:
+      description: The request is malformed or a value is out of range.
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+    Unauthenticated:
+      description: No valid session or token.
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+    Forbidden:
+      description: The role is missing, or the antiforgery check failed.
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+    NotFound:
+      description: No such record.
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+    Conflict:
+      description: The request contradicts something already recorded. `code` is a ConflictCode.
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+    EpochChanged:
+      description: The watermark is from before a restore. Drop it and query again. `code` is WATERMARK_EPOCH_MISMATCH.
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+    TooLarge:
+      description: The body is over the size limit.
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+    Unprocessable:
+      description: The request is well formed but refers to something that does not exist.
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+    RateLimited:
+      description: Too many requests.
+      headers:
+        Retry-After: { schema: { type: integer, minimum: 0 } }
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+    Unavailable:
+      description: No graph worker can answer at the requested watermark. This is never an empty graph.
+      headers:
+        Retry-After: { schema: { type: integer, minimum: 0 } }
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+
+  schemas:
+    Uuid:
+      type: string
+      format: uuid
+    Amount:
+      type: string
+      description: Base units, at most 2^256-1.
+      pattern: "^(0|[1-9][0-9]{0,77})(?![\\s\\S])"
+    Time:
+      type: string
+      description: UTC, at most six fraction digits.
+      pattern: "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?Z(?![\\s\\S])"
+    SourceName:
+      type: string
+      minLength: 1
+      maxLength: 200
+    RelationshipKind:
+      type: string
+      pattern: "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
+    ConflictCode:
+      type: string
+      enum: [IDEMPOTENCY_KEY_REUSED, EXTERNAL_ID_CONFLICT, ALREADY_REVERSED, NOT_REVERSIBLE, ALREADY_SUPERSEDED]
+
+    Problem:
+      type: object
+      required: [type, title, status, traceId]
+      properties:
+        type: { type: string, format: uri-reference }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+        code:
+          type: string
+          description: A stable name for programs, such as a ConflictCode.
+        traceId: { type: string }
+        errors:
+          type: array
+          items:
+            type: object
+            required: [field, message]
+            properties:
+              field: { type: string }
+              message: { type: string }
+
+    EntityCreate:
+      type: object
+      additionalProperties: false
+      required: [kind, displayName]
+      properties:
+        kind: { type: string, enum: [person, organisation] }
+        displayName: { type: string, minLength: 1, maxLength: 200 }
+    AccountCreate:
+      type: object
+      additionalProperties: false
+      required: [sourceSystem, externalId]
+      properties:
+        entityId: { $ref: "#/components/schemas/Uuid" }
+        sourceSystem: { $ref: "#/components/schemas/SourceName" }
+        externalId: { $ref: "#/components/schemas/SourceName" }
+    RelationshipCreate:
+      type: object
+      additionalProperties: false
+      required: [kind, fromId, toId, observedAt, validFrom, state, sourceSystem]
+      properties:
+        kind: { $ref: "#/components/schemas/RelationshipKind" }
+        fromId: { $ref: "#/components/schemas/Uuid" }
+        toId: { $ref: "#/components/schemas/Uuid" }
+        observedAt: { $ref: "#/components/schemas/Time" }
+        validFrom: { $ref: "#/components/schemas/Time" }
+        validTo: { $ref: "#/components/schemas/Time" }
+        state: { type: string, enum: [observed, verified, disputed] }
+        sourceSystem: { $ref: "#/components/schemas/SourceName" }
+        evidenceRef: { type: string, minLength: 1, maxLength: 500 }
+        supersedesId: { $ref: "#/components/schemas/Uuid" }
+    TransferCreate:
+      type: object
+      additionalProperties: false
+      required: [sourceSystem, externalId, sourceAccountId, destinationAccountId, assetId, amountBaseUnits, occurredAt]
+      properties:
+        sourceSystem: { $ref: "#/components/schemas/SourceName" }
+        externalId: { $ref: "#/components/schemas/SourceName" }
+        sourceAccountId: { $ref: "#/components/schemas/Uuid" }
+        destinationAccountId: { $ref: "#/components/schemas/Uuid" }
+        assetId: { $ref: "#/components/schemas/Uuid" }
+        amountBaseUnits:
+          $ref: "#/components/schemas/Amount"
+          description: Above zero for a ledger transfer.
+        occurredAt: { $ref: "#/components/schemas/Time" }
+    TransferBatch:
+      type: object
+      additionalProperties: false
+      required: [items]
+      properties:
+        items:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items:
+            type: object
+            description: A TransferCreate. Validated one by one, so that a bad item does not reject the others.
+          x-item-schema: "#/components/schemas/TransferCreate"
+    ReversalCreate:
+      type: object
+      additionalProperties: false
+      required: [sourceSystem, externalId, occurredAt]
+      properties:
+        sourceSystem: { $ref: "#/components/schemas/SourceName" }
+        externalId: { $ref: "#/components/schemas/SourceName" }
+        occurredAt: { $ref: "#/components/schemas/Time" }
+
+    Created:
+      type: object
+      description: Entities and accounts change no graph and so have no receipt.
+      required: [id]
+      properties:
+        id: { $ref: "#/components/schemas/Uuid" }
+    RelationshipAccepted:
+      type: object
+      required: [id, receiptId]
+      properties:
+        id: { $ref: "#/components/schemas/Uuid" }
+        receiptId: { $ref: "#/components/schemas/Uuid" }
+    TransferAccepted:
+      type: object
+      required: [transferId, receiptId]
+      properties:
+        transferId: { $ref: "#/components/schemas/Uuid" }
+        receiptId: { $ref: "#/components/schemas/Uuid" }
+    ReversalAccepted:
+      type: object
+      required: [transferId, receiptId, reversesTransferId]
+      properties:
+        transferId: { $ref: "#/components/schemas/Uuid" }
+        receiptId: { $ref: "#/components/schemas/Uuid" }
+        reversesTransferId: { $ref: "#/components/schemas/Uuid" }
+    BatchAccepted:
+      type: object
+      required: [batchId, receiptId]
+      properties:
+        batchId: { $ref: "#/components/schemas/Uuid" }
+        receiptId: { $ref: "#/components/schemas/Uuid" }
+    Receipt:
+      type: object
+      required: [receiptId, createdAt]
+      properties:
+        receiptId: { $ref: "#/components/schemas/Uuid" }
+        createdAt: { $ref: "#/components/schemas/Time" }
+        streamId:
+          type: string
+          enum: [ledger, reference, "chain:1"]
+        streamVersion:
+          type: integer
+          minimum: 1
+          description: Absent when an import accepted nothing, so no version was used.
+        import:
+          type: object
+          required: [batchId, submitted, accepted, rejected, rejections]
+          properties:
+            batchId: { $ref: "#/components/schemas/Uuid" }
+            submitted: { type: integer, minimum: 1, maximum: 1000 }
+            accepted: { type: integer, minimum: 0, maximum: 1000 }
+            rejected: { type: integer, minimum: 0, maximum: 1000 }
+            rejections:
+              type: array
+              items:
+                type: object
+                required: [index, code]
+                properties:
+                  index: { type: integer, minimum: 0, maximum: 999 }
+                  code: { type: string }
+    Transfer:
+      type: object
+      required: [transferId, sourceAccountId, destinationAccountId, assetId, amountBaseUnits, occurredAt, recordedAt, sourceKind, sourceSystem, externalId]
+      properties:
+        transferId: { $ref: "#/components/schemas/Uuid" }
+        sourceAccountId: { $ref: "#/components/schemas/Uuid" }
+        destinationAccountId: { $ref: "#/components/schemas/Uuid" }
+        assetId: { $ref: "#/components/schemas/Uuid" }
+        amountBaseUnits: { $ref: "#/components/schemas/Amount" }
+        occurredAt: { $ref: "#/components/schemas/Time" }
+        recordedAt: { $ref: "#/components/schemas/Time" }
+        sourceKind: { type: string, enum: [ledger, chain] }
+        sourceSystem: { $ref: "#/components/schemas/SourceName" }
+        externalId: { $ref: "#/components/schemas/SourceName" }
+        reversesTransferId: { $ref: "#/components/schemas/Uuid" }
+        reversedByTransferId: { $ref: "#/components/schemas/Uuid" }
+        chain: { $ref: "#/components/schemas/ChainPosition" }
+    ChainPosition:
+      type: object
+      required: [chainId, blockNumber, blockHash, transactionHash, transactionIndex, logIndex]
+      properties:
+        chainId: { type: integer, minimum: 1 }
+        blockNumber: { type: string, pattern: "^(0|[1-9][0-9]{0,17})(?![\\s\\S])" }
+        blockHash: { type: string, pattern: "^0x[0-9a-f]{64}(?![\\s\\S])" }
+        transactionHash: { type: string, pattern: "^0x[0-9a-f]{64}(?![\\s\\S])" }
+        transactionIndex: { type: integer, minimum: 0 }
+        logIndex: { type: integer, minimum: 0 }
+
+    EdgePosition:
+      type: object
+      description: Where a chain edge sits. `GET /transfers/{id}` also gives the hashes.
+      required: [chainId, blockNumber, transactionIndex, logIndex]
+      properties:
+        chainId: { type: integer, minimum: 1 }
+        blockNumber: { type: string, pattern: "^(0|[1-9][0-9]{0,17})(?![\\s\\S])" }
+        transactionIndex: { type: integer, minimum: 0 }
+        logIndex: { type: integer, minimum: 0 }
+
+    Watermark:
+      type: object
+      description: The stream versions an answer was computed from.
+      required: [epoch, streams]
+      properties:
+        epoch: { type: integer, minimum: 1 }
+        streams:
+          type: object
+          additionalProperties: false
+          required: [ledger, reference, "chain:1"]
+          properties:
+            ledger: { type: integer, minimum: 0 }
+            reference: { type: integer, minimum: 0 }
+            "chain:1": { type: integer, minimum: 0 }
+    ResultInfo:
+      type: object
+      required: [watermark, watermarkToken, stale, truncated, limitsApplied, coverage]
+      properties:
+        watermark: { $ref: "#/components/schemas/Watermark" }
+        watermarkToken: { type: string }
+        stale:
+          type: boolean
+          description: A stream is halted or behind, so newer facts may exist.
+        truncated: { type: boolean }
+        limitsApplied:
+          type: array
+          description: The limits that cut the answer.
+          items: { type: string, enum: [nodes, edges, paths, work, timeout] }
+        coverage:
+          type: object
+          required: [complete, unwatchedAccountIds]
+          properties:
+            complete: { type: boolean }
+            unwatchedAccountIds:
+              type: array
+              items: { $ref: "#/components/schemas/Uuid" }
+    GraphNode:
+      type: object
+      required: [accountId, depth]
+      properties:
+        accountId: { $ref: "#/components/schemas/Uuid" }
+        depth: { type: integer, minimum: 0, maximum: 6 }
+    GraphEdge:
+      type: object
+      required: [transferId, sourceAccountId, destinationAccountId, assetId, amountOutOfRange, occurredAt, isReversal, reversedInView]
+      properties:
+        transferId: { $ref: "#/components/schemas/Uuid" }
+        sourceAccountId: { $ref: "#/components/schemas/Uuid" }
+        destinationAccountId: { $ref: "#/components/schemas/Uuid" }
+        assetId: { $ref: "#/components/schemas/Uuid" }
+        amountBaseUnits:
+          $ref: "#/components/schemas/Amount"
+          description: The exact value. Absent only when it is 2^128 or more and could not be read.
+        amountOutOfRange:
+          type: boolean
+          description: The engine could not compute with this amount.
+        occurredAt: { $ref: "#/components/schemas/Time" }
+        chain: { $ref: "#/components/schemas/EdgePosition" }
+        isReversal: { type: boolean }
+        reversedInView: { type: boolean }
+    Neighborhood:
+      type: object
+      required: [info, nodes, edges]
+      properties:
+        info: { $ref: "#/components/schemas/ResultInfo" }
+        nodes:
+          type: array
+          items: { $ref: "#/components/schemas/GraphNode" }
+        edges:
+          type: array
+          items: { $ref: "#/components/schemas/GraphEdge" }
+    Paths:
+      type: object
+      required: [info, paths, nodes, edges]
+      properties:
+        info: { $ref: "#/components/schemas/ResultInfo" }
+        paths:
+          type: array
+          maxItems: 1
+          items:
+            type: array
+            description: Transfer IDs in path order.
+            items: { $ref: "#/components/schemas/Uuid" }
+        nodes:
+          type: array
+          items: { $ref: "#/components/schemas/GraphNode" }
+        edges:
+          type: array
+          items: { $ref: "#/components/schemas/GraphEdge" }
+    GraphStatus:
+      type: object
+      required: [ready, watermark, watermarkToken, streams]
+      properties:
+        ready: { type: boolean }
+        watermark: { $ref: "#/components/schemas/Watermark" }
+        watermarkToken: { type: string }
+        streams:
+          type: array
+          items:
+            type: object
+            required: [streamId, appliedVersion, headVersion, halted]
+            properties:
+              streamId: { type: string, enum: [ledger, reference, "chain:1"] }
+              appliedVersion: { type: integer, minimum: 0 }
+              headVersion: { type: integer, minimum: 0 }
+              halted: { type: boolean }

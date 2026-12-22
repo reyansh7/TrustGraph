@@ -1,0 +1,173 @@
+{
+  "name": "F12 versions without edges",
+  "description": "An import is one version. Relationship events advance the ledger without changing an edge. The reference stream never reaches the engine.",
+  "legend": {
+    "0192f0c1-7a10-7000-8000-00000000000a": "A",
+    "0192f0c1-7a10-7000-8000-00000000000b": "B",
+    "0192f0c1-7a10-7000-8000-00000000000c": "C",
+    "0192f0c1-7a10-7001-8000-000000000001": "A to B",
+    "0192f0c1-7a10-7001-8000-000000000002": "B to C"
+  },
+  "events": [
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000001",
+      "streamId": "ledger",
+      "streamVersion": 1,
+      "type": "TransfersImported",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "batchId": "0192f0c1-7a10-7004-8000-000000000001",
+        "transfers": [
+          {
+            "transferId": "0192f0c1-7a10-7001-8000-000000000001",
+            "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000a",
+            "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000b",
+            "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+            "amountBaseUnits": "100",
+            "occurredAt": "2027-01-01T10:00:00Z"
+          },
+          {
+            "transferId": "0192f0c1-7a10-7001-8000-000000000002",
+            "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000b",
+            "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000c",
+            "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+            "amountBaseUnits": "100",
+            "occurredAt": "2027-01-01T10:01:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000002",
+      "streamId": "ledger",
+      "streamVersion": 2,
+      "type": "RelationshipObserved",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "observationId": "0192f0c1-7a10-7005-8000-000000000001",
+        "kind": "owns",
+        "fromId": "0192f0c1-7a10-7000-8000-000000000064",
+        "toId": "0192f0c1-7a10-7000-8000-00000000000a",
+        "observedAt": "2027-01-01T11:00:00Z",
+        "validFrom": "2027-01-01T00:00:00Z",
+        "validTo": null,
+        "state": "observed",
+        "sourceSystem": "core",
+        "evidenceRef": null
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000003",
+      "streamId": "reference",
+      "streamVersion": 1,
+      "type": "HubListChanged",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "added": [
+          {
+            "hubEntryId": "0192f0c1-7a10-7006-8000-000000000001",
+            "accountId": "0192f0c1-7a10-7000-8000-00000000000b"
+          }
+        ],
+        "retracted": []
+      }
+    }
+  ],
+  "queries": [
+    {
+      "op": "path",
+      "view": {
+        "ledger": 1
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000a",
+      "target": "0192f0c1-7a10-7000-8000-00000000000c",
+      "mode": "temporal",
+      "maxHops": 6,
+      "expect": {
+        "path": [
+          "0192f0c1-7a10-7001-8000-000000000001",
+          "0192f0c1-7a10-7001-8000-000000000002"
+        ]
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "ledger": 2
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000a",
+      "target": "0192f0c1-7a10-7000-8000-00000000000c",
+      "mode": "temporal",
+      "maxHops": 6,
+      "expect": {
+        "path": [
+          "0192f0c1-7a10-7001-8000-000000000001",
+          "0192f0c1-7a10-7001-8000-000000000002"
+        ]
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "ledger": 3
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000a",
+      "target": "0192f0c1-7a10-7000-8000-00000000000c",
+      "mode": "temporal",
+      "maxHops": 6,
+      "expect": {
+        "error": "VIEW_NOT_APPLIED"
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "ledger": 2,
+        "reference": 0
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000a",
+      "target": "0192f0c1-7a10-7000-8000-00000000000c",
+      "mode": "temporal",
+      "maxHops": 6,
+      "expect": {
+        "path": [
+          "0192f0c1-7a10-7001-8000-000000000001",
+          "0192f0c1-7a10-7001-8000-000000000002"
+        ]
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "ledger": 2,
+        "reference": 1
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000a",
+      "target": "0192f0c1-7a10-7000-8000-00000000000c",
+      "mode": "temporal",
+      "maxHops": 6,
+      "expect": {
+        "error": "VIEW_NOT_APPLIED"
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "ledger": 0
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000a",
+      "target": "0192f0c1-7a10-7000-8000-00000000000c",
+      "mode": "temporal",
+      "maxHops": 6,
+      "expect": {
+        "path": null
+      }
+    }
+  ]
+}

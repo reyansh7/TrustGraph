@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "eventId": "0192f0c1-7a10-7003-8000-000000000003",
+  "streamId": "reference",
+  "streamVersion": 1,
+  "type": "HubListChanged",
+  "recordedAt": "2027-01-01T12:00:00Z",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "payload": {
+    "added": [
+      {
+        "hubEntryId": "0192f0c1-7a10-7006-8000-000000000001",
+        "accountId": "0192f0c1-7a10-7000-8000-00000000000b"
+      }
+    ],
+    "retracted": []
+  }
+}

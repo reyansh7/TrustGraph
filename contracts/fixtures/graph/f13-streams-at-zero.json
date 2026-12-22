@@ -1,0 +1,228 @@
+{
+  "name": "F13 streams at version zero",
+  "description": "Naming a stream at version 0 is valid and shows nothing from it, so a view recorded before that stream had data can still be answered. Leaving a held stream out is an error.",
+  "legend": {
+    "0192f0c1-7a10-7000-8000-00000000000a": "A",
+    "0192f0c1-7a10-7000-8000-00000000000b": "B",
+    "c83a5429-c1ae-52fd-a179-8447c9818125": "C",
+    "5b936091-defa-5dde-a96a-64f7cbf6d1b5": "D",
+    "0192f0c1-7a10-7001-8000-000000000001": "ledger A to B",
+    "77bd2b66-4182-5ea1-8595-abe481db685f": "chain C to D"
+  },
+  "events": [
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000001",
+      "streamId": "ledger",
+      "streamVersion": 1,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000001",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000a",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000b",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "100",
+        "occurredAt": "2027-01-01T10:00:00Z"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000001",
+      "streamId": "chain:1",
+      "streamVersion": 1,
+      "type": "ChainSegmentApplied",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "retracted": [],
+        "added": [
+          {
+            "transferId": "77bd2b66-4182-5ea1-8595-abe481db685f",
+            "sourceAccountId": "c83a5429-c1ae-52fd-a179-8447c9818125",
+            "destinationAccountId": "5b936091-defa-5dde-a96a-64f7cbf6d1b5",
+            "assetId": "0192f0c1-7a10-7002-8000-000000000002",
+            "amountBaseUnits": "10",
+            "occurredAt": "2027-01-01T10:00:00Z",
+            "chain": {
+              "chainId": 1,
+              "blockNumber": "100",
+              "blockHash": "0x6bc839e5c6170317b06ec6ae24df2cafb0c25554dfd2ea9aa58ce5422f33912d",
+              "transactionHash": "0x92e2aa5bee01c41c9470e7cacd6484600988c8013e133bb21de0c2fd0f7f7a82",
+              "transactionIndex": 0,
+              "logIndex": 0
+            }
+          }
+        ],
+        "coverage": {
+          "added": [],
+          "retracted": []
+        },
+        "cursor": {
+          "blockNumber": "100",
+          "blockHash": "0x6bc839e5c6170317b06ec6ae24df2cafb0c25554dfd2ea9aa58ce5422f33912d"
+        }
+      }
+    }
+  ],
+  "queries": [
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 1,
+        "chain:1": 1
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000a",
+        "c83a5429-c1ae-52fd-a179-8447c9818125"
+      ],
+      "direction": "out",
+      "maxHops": 1,
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000a",
+            "depth": 0
+          },
+          {
+            "id": "c83a5429-c1ae-52fd-a179-8447c9818125",
+            "depth": 0
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000b",
+            "depth": 1
+          },
+          {
+            "id": "5b936091-defa-5dde-a96a-64f7cbf6d1b5",
+            "depth": 1
+          }
+        ],
+        "edges": [
+          "0192f0c1-7a10-7001-8000-000000000001",
+          "77bd2b66-4182-5ea1-8595-abe481db685f"
+        ]
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 1,
+        "chain:1": 0
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000a",
+        "c83a5429-c1ae-52fd-a179-8447c9818125"
+      ],
+      "direction": "out",
+      "maxHops": 1,
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000a",
+            "depth": 0
+          },
+          {
+            "id": "c83a5429-c1ae-52fd-a179-8447c9818125",
+            "depth": 0
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000b",
+            "depth": 1
+          }
+        ],
+        "edges": [
+          "0192f0c1-7a10-7001-8000-000000000001"
+        ]
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 0,
+        "chain:1": 1
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000a",
+        "c83a5429-c1ae-52fd-a179-8447c9818125"
+      ],
+      "direction": "out",
+      "maxHops": 1,
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000a",
+            "depth": 0
+          },
+          {
+            "id": "c83a5429-c1ae-52fd-a179-8447c9818125",
+            "depth": 0
+          },
+          {
+            "id": "5b936091-defa-5dde-a96a-64f7cbf6d1b5",
+            "depth": 1
+          }
+        ],
+        "edges": [
+          "77bd2b66-4182-5ea1-8595-abe481db685f"
+        ]
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 0,
+        "chain:1": 0
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000a",
+        "c83a5429-c1ae-52fd-a179-8447c9818125"
+      ],
+      "direction": "out",
+      "maxHops": 1,
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000a",
+            "depth": 0
+          },
+          {
+            "id": "c83a5429-c1ae-52fd-a179-8447c9818125",
+            "depth": 0
+          }
+        ],
+        "edges": []
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 1
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000a",
+        "c83a5429-c1ae-52fd-a179-8447c9818125"
+      ],
+      "direction": "out",
+      "maxHops": 1,
+      "expect": {
+        "error": "INVALID_ARGUMENT"
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "chain:1": 1
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000a",
+        "c83a5429-c1ae-52fd-a179-8447c9818125"
+      ],
+      "direction": "out",
+      "maxHops": 1,
+      "expect": {
+        "error": "INVALID_ARGUMENT"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:trustgraph:events:RelationshipSuperseded",
+  "title": "RelationshipSuperseded payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "supersededId",
+    "replacement"
+  ],
+  "properties": {
+    "supersededId": {
+      "$ref": "urn:trustgraph:events:common#/$defs/uuid"
+    },
+    "replacement": {
+      "$ref": "urn:trustgraph:events:common#/$defs/relationship"
+    }
+  }
+}

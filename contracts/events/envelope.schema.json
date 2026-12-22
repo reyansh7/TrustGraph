@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:trustgraph:events:envelope",
+  "title": "Event envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "eventId",
+    "streamId",
+    "streamVersion",
+    "type",
+    "recordedAt",
+    "traceId",
+    "payload"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "eventId": {
+      "$ref": "urn:trustgraph:events:common#/$defs/uuid"
+    },
+    "streamId": {
+      "enum": [
+        "ledger",
+        "reference",
+        "chain:1"
+      ]
+    },
+    "streamVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "type": {
+      "enum": [
+        "TransferRecorded",
+        "TransferReversed",
+        "TransfersImported",
+        "RelationshipObserved",
+        "RelationshipSuperseded",
+        "ChainSegmentApplied",
+        "RiskPolicyActivated",
+        "HubListChanged"
+      ]
+    },
+    "recordedAt": {
+      "$ref": "urn:trustgraph:events:common#/$defs/time"
+    },
+    "traceId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}(?![\\s\\S])",
+      "description": "W3C trace-id"
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "const": "TransferRecorded"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "streamId": {
+            "const": "ledger"
+          },
+          "payload": {
+            "$ref": "urn:trustgraph:events:TransferRecorded"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "const": "TransferReversed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "streamId": {
+            "const": "ledger"
+          },
+          "payload": {
+            "$ref": "urn:trustgraph:events:TransferReversed"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "const": "TransfersImported"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "streamId": {
+            "const": "ledger"
+          },
+          "payload": {
+            "$ref": "urn:trustgraph:events:TransfersImported"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "const": "RelationshipObserved"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "streamId": {
+            "const": "ledger"
+          },
+          "payload": {
+            "$ref": "urn:trustgraph:events:RelationshipObserved"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "const": "RelationshipSuperseded"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "streamId": {
+            "const": "ledger"
+          },
+          "payload": {
+            "$ref": "urn:trustgraph:events:RelationshipSuperseded"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "const": "ChainSegmentApplied"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "streamId": {
+            "const": "chain:1"
+          },
+          "payload": {
+            "$ref": "urn:trustgraph:events:ChainSegmentApplied"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "const": "RiskPolicyActivated"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "streamId": {
+            "const": "reference"
+          },
+          "payload": {
+            "$ref": "urn:trustgraph:events:RiskPolicyActivated"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "const": "HubListChanged"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "streamId": {
+            "const": "reference"
+          },
+          "payload": {
+            "$ref": "urn:trustgraph:events:HubListChanged"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:trustgraph:events:HubListChanged",
+  "title": "HubListChanged payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "added",
+    "retracted"
+  ],
+  "properties": {
+    "added": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "hubEntryId",
+          "accountId"
+        ],
+        "properties": {
+          "hubEntryId": {
+            "$ref": "urn:trustgraph:events:common#/$defs/uuid"
+          },
+          "accountId": {
+            "$ref": "urn:trustgraph:events:common#/$defs/uuid"
+          }
+        }
+      }
+    },
+    "retracted": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:trustgraph:events:common#/$defs/uuid"
+      },
+      "uniqueItems": true
+    }
+  }
+}

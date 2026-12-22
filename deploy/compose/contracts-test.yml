@@ -1,0 +1,37 @@
+# Throwaway PostgreSQL for the schema tests. No published ports, no stored data.
+#   docker compose -f deploy/compose/contracts-test.yml run --rm sql-tests
+#   docker compose -f deploy/compose/contracts-test.yml down
+name: trustgraph-contracts
+
+x-postgres: &postgres postgres:18@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
+
+services:
+  db:
+    image: *postgres
+    environment:
+      # Trust authentication is safe only because this database is disposable and unreachable from outside.
+      POSTGRES_HOST_AUTH_METHOD: trust
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      # Over TCP: during initialisation the server listens on its socket only, and would look ready too early.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+  sql-tests:
+    image: *postgres
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+    volumes:
+      - ../../contracts/sql:/sql:ro
+    entrypoint: ["bash", "/sql/run_tests.sh"]
+
+networks:
+  default:
+    internal: true

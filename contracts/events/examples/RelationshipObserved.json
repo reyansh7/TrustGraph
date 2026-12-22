@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "eventId": "0192f0c1-7a10-7003-8000-000000000002",
+  "streamId": "ledger",
+  "streamVersion": 2,
+  "type": "RelationshipObserved",
+  "recordedAt": "2027-01-01T12:00:00Z",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "payload": {
+    "observationId": "0192f0c1-7a10-7005-8000-000000000001",
+    "kind": "owns",
+    "fromId": "0192f0c1-7a10-7000-8000-000000000064",
+    "toId": "0192f0c1-7a10-7000-8000-00000000000a",
+    "observedAt": "2027-01-01T11:00:00Z",
+    "validFrom": "2027-01-01T00:00:00Z",
+    "validTo": null,
+    "state": "observed",
+    "sourceSystem": "core",
+    "evidenceRef": null
+  }
+}

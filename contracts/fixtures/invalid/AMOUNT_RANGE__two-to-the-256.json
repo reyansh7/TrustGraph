@@ -1,0 +1,25 @@
+{
+  "name": "two-to-the-256",
+  "description": "Must be rejected with AMOUNT_RANGE.",
+  "legend": {},
+  "events": [
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000001",
+      "streamId": "ledger",
+      "streamVersion": 1,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000001",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000a",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000b",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+        "occurredAt": "2027-01-01T10:00:00Z"
+      }
+    }
+  ],
+  "queries": []
+}

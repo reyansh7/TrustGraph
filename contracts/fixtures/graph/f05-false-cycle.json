@@ -1,0 +1,147 @@
+{
+  "name": "F05 false cycle",
+  "description": "A loop in space that time does not allow.",
+  "legend": {
+    "0192f0c1-7a10-7000-8000-00000000000a": "A",
+    "0192f0c1-7a10-7000-8000-00000000000b": "B",
+    "0192f0c1-7a10-7000-8000-00000000000c": "C",
+    "0192f0c1-7a10-7000-8000-00000000000d": "D",
+    "0192f0c1-7a10-7000-8000-00000000000e": "E",
+    "0192f0c1-7a10-7001-8000-000000000001": "A to B",
+    "0192f0c1-7a10-7001-8000-000000000002": "B to C",
+    "0192f0c1-7a10-7001-8000-000000000003": "C to A"
+  },
+  "events": [
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000001",
+      "streamId": "ledger",
+      "streamVersion": 1,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000001",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000a",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000b",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "100",
+        "occurredAt": "2027-01-01T10:00:00Z"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000002",
+      "streamId": "ledger",
+      "streamVersion": 2,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000002",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000b",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000c",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "100",
+        "occurredAt": "2027-01-01T09:00:00Z"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000003",
+      "streamId": "ledger",
+      "streamVersion": 3,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000003",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000c",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000a",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "100",
+        "occurredAt": "2027-01-01T11:00:00Z"
+      }
+    }
+  ],
+  "queries": [
+    {
+      "op": "cycles",
+      "view": {
+        "ledger": 3
+      },
+      "account": "0192f0c1-7a10-7000-8000-00000000000a",
+      "maxLength": 6,
+      "windowUs": 86400000000,
+      "toleranceBps": null,
+      "expect": {
+        "cycles": []
+      }
+    },
+    {
+      "op": "cycles",
+      "view": {
+        "ledger": 3
+      },
+      "account": "0192f0c1-7a10-7000-8000-00000000000b",
+      "maxLength": 6,
+      "windowUs": 86400000000,
+      "toleranceBps": null,
+      "expect": {
+        "cycles": []
+      }
+    },
+    {
+      "op": "components",
+      "view": {
+        "ledger": 3
+      },
+      "kind": "strong",
+      "expect": {
+        "components": [
+          [
+            "0192f0c1-7a10-7000-8000-00000000000a",
+            "0192f0c1-7a10-7000-8000-00000000000b",
+            "0192f0c1-7a10-7000-8000-00000000000c"
+          ]
+        ]
+      }
+    },
+    {
+      "op": "components",
+      "view": {
+        "ledger": 3
+      },
+      "kind": "weak",
+      "expect": {
+        "components": [
+          [
+            "0192f0c1-7a10-7000-8000-00000000000a",
+            "0192f0c1-7a10-7000-8000-00000000000b",
+            "0192f0c1-7a10-7000-8000-00000000000c"
+          ]
+        ]
+      }
+    },
+    {
+      "op": "components",
+      "view": {
+        "ledger": 2
+      },
+      "kind": "strong",
+      "expect": {
+        "components": [
+          [
+            "0192f0c1-7a10-7000-8000-00000000000a"
+          ],
+          [
+            "0192f0c1-7a10-7000-8000-00000000000b"
+          ],
+          [
+            "0192f0c1-7a10-7000-8000-00000000000c"
+          ]
+        ]
+      }
+    }
+  ]
+}

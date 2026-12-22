@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:trustgraph:events:TransfersImported",
+  "title": "TransfersImported payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "batchId",
+    "transfers"
+  ],
+  "properties": {
+    "batchId": {
+      "$ref": "urn:trustgraph:events:common#/$defs/uuid"
+    },
+    "transfers": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:trustgraph:events:common#/$defs/transfer"
+      },
+      "minItems": 1,
+      "maxItems": 1000
+    }
+  }
+}

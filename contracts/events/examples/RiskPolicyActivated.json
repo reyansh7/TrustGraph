@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "eventId": "0192f0c1-7a10-7003-8000-000000000002",
+  "streamId": "reference",
+  "streamVersion": 2,
+  "type": "RiskPolicyActivated",
+  "recordedAt": "2027-01-01T12:00:00Z",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "payload": {
+    "activationId": "0192f0c1-7a10-7007-8000-000000000001",
+    "policyKey": "structuring",
+    "majorVersion": 1,
+    "minorVersion": 0,
+    "definitionHash": "9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f"
+  }
+}

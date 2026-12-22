@@ -1,0 +1,101 @@
+{
+  "contentHash": [
+    {
+      "input": {
+        "sourceSystem": "core-ledger",
+        "externalId": "inv-1001",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-000000000003",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-000000000004",
+        "assetId": "0192f0c1-7a10-7000-8000-000000000005",
+        "amountBaseUnits": "125000",
+        "occurredAt": "2027-01-01T09:59:00.000000Z",
+        "reversesTransferId": null
+      },
+      "canonical": "{\"amountBaseUnits\":\"125000\",\"assetId\":\"0192f0c1-7a10-7000-8000-000000000005\",\"destinationAccountId\":\"0192f0c1-7a10-7000-8000-000000000004\",\"externalId\":\"inv-1001\",\"occurredAt\":\"2027-01-01T09:59:00.000000Z\",\"reversesTransferId\":null,\"sourceAccountId\":\"0192f0c1-7a10-7000-8000-000000000003\",\"sourceSystem\":\"core-ledger\"}",
+      "sha256": "5de348c914e66cb7298ec5c34df0b2dd158632c46cd9a97e875802f2b93c88d5"
+    }
+  ],
+  "requestHash": [
+    {
+      "input": {
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "body": {
+          "sourceSystem": "core-ledger",
+          "externalId": "inv-1001",
+          "sourceAccountId": "0192f0c1-7a10-7000-8000-000000000003",
+          "destinationAccountId": "0192f0c1-7a10-7000-8000-000000000004",
+          "assetId": "0192f0c1-7a10-7000-8000-000000000005",
+          "amountBaseUnits": "125000",
+          "occurredAt": "2027-01-01T09:59:00.000000Z"
+        }
+      },
+      "canonical": "{\"body\":{\"amountBaseUnits\":\"125000\",\"assetId\":\"0192f0c1-7a10-7000-8000-000000000005\",\"destinationAccountId\":\"0192f0c1-7a10-7000-8000-000000000004\",\"externalId\":\"inv-1001\",\"occurredAt\":\"2027-01-01T09:59:00.000000Z\",\"sourceAccountId\":\"0192f0c1-7a10-7000-8000-000000000003\",\"sourceSystem\":\"core-ledger\"},\"method\":\"POST\",\"path\":\"/api/v1/transfers\"}",
+      "sha256": "be450f18fc8a6312b330e8c46b9931f6659748a9638e9db8216f98f2d975482f"
+    }
+  ],
+  "watermarkToken": {
+    "epoch": 1,
+    "positions": {
+      "ledger": 12,
+      "reference": 3,
+      "chain:1": 456
+    },
+    "base64url": "eyJlIjoxLCJzIjp7ImNoYWluOjEiOjQ1NiwibGVkZ2VyIjoxMiwicmVmZXJlbmNlIjozfX0"
+  },
+  "graphHash": {
+    "description": "F07 queried at chain:1 version 2",
+    "marks": [
+      {
+        "streamCode": 3,
+        "version": 2
+      }
+    ],
+    "edges": [
+      {
+        "transferId": "615ddeda-273c-5254-9b21-0d8f22dac6b8",
+        "sourceId": "c83a5429-c1ae-52fd-a179-8447c9818125",
+        "destinationId": "958e990c-bd41-5432-8048-7803414ec78d",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000002",
+        "lo": "10",
+        "hi": "0",
+        "occurredAtUs": 1798797600000000,
+        "blockNumber": 100,
+        "transactionIndex": 0,
+        "logIndex": 0,
+        "chainId": 1,
+        "flags": 0
+      },
+      {
+        "transferId": "77bd2b66-4182-5ea1-8595-abe481db685f",
+        "sourceId": "c83a5429-c1ae-52fd-a179-8447c9818125",
+        "destinationId": "5b936091-defa-5dde-a96a-64f7cbf6d1b5",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000002",
+        "lo": "10",
+        "hi": "0",
+        "occurredAtUs": 1798797600000000,
+        "blockNumber": 100,
+        "transactionIndex": 0,
+        "logIndex": 0,
+        "chainId": 1,
+        "flags": 0
+      }
+    ],
+    "intervals": [
+      {
+        "transferId": "615ddeda-273c-5254-9b21-0d8f22dac6b8",
+        "streamCode": 3,
+        "fromVersion": 2,
+        "toVersion": null
+      },
+      {
+        "transferId": "77bd2b66-4182-5ea1-8595-abe481db685f",
+        "streamCode": 3,
+        "fromVersion": 1,
+        "toVersion": 2
+      }
+    ],
+    "preimageHex": "544747524150483101000000030000000000000002000000000000000200000000000000615ddeda273c52549b210d8f22dac6b8c83a5429c1ae52fda1798447c9818125958e990cbd41543280487803414ec78d0192f0c17a10700280000000000000020a0000000000000000000000000000000088f833ff630600640000000000000000000000000000000100000000000000000000000000000077bd2b6641825ea18595abe481db685fc83a5429c1ae52fda1798447c98181255b936091defa5ddea96a64f7cbf6d1b50192f0c17a10700280000000000000020a0000000000000000000000000000000088f833ff63060064000000000000000000000000000000010000000000000000000000000000000200000000000000615ddeda273c52549b210d8f22dac6b803000000000000000200000000000000ffffffffffffffff77bd2b6641825ea18595abe481db685f0300000000000000010000000000000002000000000000000000000000000000",
+    "sha256": "eed192a3bf1c2983a6137b3060322930aead758cf2eddd69d11c896bbc1e0f62"
+  }
+}

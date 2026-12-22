@@ -1,0 +1,9 @@
+version: v2
+lint:
+  use:
+    - STANDARD
+  # The service answers queries only, and the architecture calls it GraphQuery.
+  service_suffix: Query
+breaking:
+  use:
+    - FILE

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "eventId": "0192f0c1-7a10-7003-8000-000000000002",
+  "streamId": "chain:1",
+  "streamVersion": 2,
+  "type": "ChainSegmentApplied",
+  "recordedAt": "2027-01-01T12:00:00Z",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "payload": {
+    "retracted": [
+      "77bd2b66-4182-5ea1-8595-abe481db685f"
+    ],
+    "added": [
+      {
+        "transferId": "615ddeda-273c-5254-9b21-0d8f22dac6b8",
+        "sourceAccountId": "c83a5429-c1ae-52fd-a179-8447c9818125",
+        "destinationAccountId": "958e990c-bd41-5432-8048-7803414ec78d",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000002",
+        "amountBaseUnits": "10",
+        "occurredAt": "2027-01-01T10:00:00Z",
+        "chain": {
+          "chainId": 1,
+          "blockNumber": "100",
+          "blockHash": "0x3088d96cd17496c35d0940e39847674fa71c69bc1799a69be1b5f085fc78a602",
+          "transactionHash": "0x3d23e5ae0bb6b6170942d725122a2187d3d58f2c3189d21cebaa8661aa8f0d64",
+          "transactionIndex": 0,
+          "logIndex": 0
+        }
+      }
+    ],
+    "coverage": {
+      "added": [
+        {
+          "coverageId": "0192f0c1-7a10-7008-8000-000000000001",
+          "address": "0x0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "fromBlock": "100",
+          "toBlock": "100"
+        }
+      ],
+      "retracted": []
+    },
+    "cursor": {
+      "blockNumber": "100",
+      "blockHash": "0x3088d96cd17496c35d0940e39847674fa71c69bc1799a69be1b5f085fc78a602"
+    }
+  }
+}

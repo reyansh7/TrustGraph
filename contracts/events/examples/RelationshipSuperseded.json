@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "eventId": "0192f0c1-7a10-7003-8000-000000000003",
+  "streamId": "ledger",
+  "streamVersion": 3,
+  "type": "RelationshipSuperseded",
+  "recordedAt": "2027-01-01T12:00:00Z",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "payload": {
+    "supersededId": "0192f0c1-7a10-7005-8000-000000000001",
+    "replacement": {
+      "observationId": "0192f0c1-7a10-7005-8000-000000000002",
+      "kind": "owns",
+      "fromId": "0192f0c1-7a10-7000-8000-000000000064",
+      "toId": "0192f0c1-7a10-7000-8000-00000000000a",
+      "observedAt": "2027-01-01T11:00:00Z",
+      "validFrom": "2027-01-01T00:00:00Z",
+      "validTo": null,
+      "state": "verified",
+      "sourceSystem": "core",
+      "evidenceRef": "registry-filing-118"
+    }
+  }
+}
