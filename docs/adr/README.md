@@ -6,6 +6,7 @@ Each record says what was decided, why, what was rejected and what would change 
 
 - Records 0001 to 0018 restate approved decisions. The architecture mostly names the rejected alternatives without saying why, so many "Why not" reasons are new here. Challenge them.
 - Every "Reverse this if" line is a first draft for the reviewers to sharpen.
+- Records 0029 to 0034 were found while completing Phase 0. One developer approved them on 22 December 2026. The second developer's approval is still needed, as it is for any change to the architecture.
 
 The **Evidence** column uses four labels:
 
@@ -20,7 +21,7 @@ E1 to E10 are the experiments in architecture §23. H1 to H8 are the handover te
 
 ## Changing a decision
 
-Do not rewrite an accepted record. Add a new one, starting at 0029, that says which record it supersedes, and change only the old record's status line. A change to the architecture baseline needs both developers' approval.
+Do not rewrite an accepted record. Add a new one with the next number that says which record it supersedes, and change only the old record's status line. A change to the architecture baseline needs both developers' approval.
 
 ## Records
 
@@ -54,3 +55,9 @@ Do not rewrite an accepted record. Add a new one, starting at 0029, that says wh
 | [0026](0026-reference-ddl-with-invariant-tests.md) | A reference database definition with invariant tests | Judgement. Tested against PostgreSQL from M5 |
 | [0027](0027-hand-written-openapi-and-protobuf.md) | Hand-written OpenAPI and protobuf | Judgement. The comparison test starts in Phase 1 |
 | [0028](0028-python-for-contract-checks.md) | Python for contract checks | Tools installed in the dev container |
+| [0029](0029-path-tie-break.md) | Paths are compared from their last edge backwards | Verified on random graphs; repeat in Phase 2 |
+| [0030](0030-events-are-self-contained.md) | Every event can be replayed on its own | Judgement. Tested in Phase 3 |
+| [0031](0031-strict-wire-formats.md) | One accepted form per value, a key on every POST | Judgement |
+| [0032](0032-database-enforces-history.md) | The database enforces history and reversal rules | Verified on PostgreSQL 18.7 |
+| [0033](0033-abi-completion.md) | Completing the engine interface | Header compiled; behaviour from Phase 2 |
+| [0034](0034-proof-of-age-before-anchors.md) | Proof of age for checkpoints before anchors exist | Judgement |

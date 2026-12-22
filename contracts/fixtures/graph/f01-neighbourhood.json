@@ -1,0 +1,497 @@
+{
+  "name": "F01 neighbourhood",
+  "description": "Depth, direction, hubs, filters and truncation.",
+  "legend": {
+    "0192f0c1-7a10-7000-8000-00000000000a": "A",
+    "0192f0c1-7a10-7000-8000-00000000000b": "B",
+    "0192f0c1-7a10-7000-8000-00000000000c": "C",
+    "0192f0c1-7a10-7000-8000-00000000000d": "D",
+    "0192f0c1-7a10-7000-8000-00000000000e": "E",
+    "0192f0c1-7a10-7000-8000-00000000000f": "F (never seen)",
+    "0192f0c1-7a10-7001-8000-000000000001": "e1",
+    "0192f0c1-7a10-7001-8000-000000000002": "e2",
+    "0192f0c1-7a10-7001-8000-000000000003": "e3",
+    "0192f0c1-7a10-7001-8000-000000000004": "e4"
+  },
+  "events": [
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000001",
+      "streamId": "ledger",
+      "streamVersion": 1,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000001",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000a",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000b",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "100",
+        "occurredAt": "2027-01-01T10:00:00Z"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000002",
+      "streamId": "ledger",
+      "streamVersion": 2,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000002",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000b",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000c",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "100",
+        "occurredAt": "2027-01-01T10:01:00Z"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000003",
+      "streamId": "ledger",
+      "streamVersion": 3,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000003",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000c",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000d",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "100",
+        "occurredAt": "2027-01-01T10:02:00Z"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000004",
+      "streamId": "ledger",
+      "streamVersion": 4,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000004",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000e",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000a",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "50",
+        "occurredAt": "2027-01-01T10:03:00Z"
+      }
+    }
+  ],
+  "queries": [
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 4
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000a"
+      ],
+      "direction": "out",
+      "maxHops": 2,
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000a",
+            "depth": 0
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000b",
+            "depth": 1
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000c",
+            "depth": 2
+          }
+        ],
+        "edges": [
+          "0192f0c1-7a10-7001-8000-000000000001",
+          "0192f0c1-7a10-7001-8000-000000000002"
+        ]
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 4
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000a"
+      ],
+      "direction": "both",
+      "maxHops": 2,
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000a",
+            "depth": 0
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000b",
+            "depth": 1
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000e",
+            "depth": 1
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000c",
+            "depth": 2
+          }
+        ],
+        "edges": [
+          "0192f0c1-7a10-7001-8000-000000000001",
+          "0192f0c1-7a10-7001-8000-000000000002",
+          "0192f0c1-7a10-7001-8000-000000000004"
+        ]
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 4
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000d"
+      ],
+      "direction": "in",
+      "maxHops": 1,
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000d",
+            "depth": 0
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000c",
+            "depth": 1
+          }
+        ],
+        "edges": [
+          "0192f0c1-7a10-7001-8000-000000000003"
+        ]
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 2
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000c"
+      ],
+      "direction": "out",
+      "maxHops": 2,
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000c",
+            "depth": 0
+          }
+        ],
+        "edges": []
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 4
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000f"
+      ],
+      "direction": "both",
+      "maxHops": 2,
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000f",
+            "depth": 0
+          }
+        ],
+        "edges": []
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 4
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000a"
+      ],
+      "direction": "out",
+      "maxHops": 3,
+      "hubs": [
+        "0192f0c1-7a10-7000-8000-00000000000b"
+      ],
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000a",
+            "depth": 0
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000b",
+            "depth": 1
+          }
+        ],
+        "edges": [
+          "0192f0c1-7a10-7001-8000-000000000001"
+        ]
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 4
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000a"
+      ],
+      "direction": "out",
+      "maxHops": 3,
+      "hubs": [
+        "0192f0c1-7a10-7000-8000-00000000000b"
+      ],
+      "flags": [
+        "EXPAND_HUBS"
+      ],
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000a",
+            "depth": 0
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000b",
+            "depth": 1
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000c",
+            "depth": 2
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000d",
+            "depth": 3
+          }
+        ],
+        "edges": [
+          "0192f0c1-7a10-7001-8000-000000000001",
+          "0192f0c1-7a10-7001-8000-000000000002",
+          "0192f0c1-7a10-7001-8000-000000000003"
+        ]
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 4
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000b"
+      ],
+      "direction": "out",
+      "maxHops": 1,
+      "hubs": [
+        "0192f0c1-7a10-7000-8000-00000000000b"
+      ],
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000b",
+            "depth": 0
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000c",
+            "depth": 1
+          }
+        ],
+        "edges": [
+          "0192f0c1-7a10-7001-8000-000000000002"
+        ]
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 4
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000b"
+      ],
+      "direction": "out",
+      "maxHops": 3,
+      "fromUs": 1798797660000000,
+      "toUs": 1798797720000000,
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000b",
+            "depth": 0
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000c",
+            "depth": 1
+          }
+        ],
+        "edges": [
+          "0192f0c1-7a10-7001-8000-000000000002"
+        ]
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 4
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000a"
+      ],
+      "direction": "both",
+      "maxHops": 2,
+      "maxEdges": 1,
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000a",
+            "depth": 0
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000b",
+            "depth": 1
+          }
+        ],
+        "edges": [
+          "0192f0c1-7a10-7001-8000-000000000001"
+        ],
+        "limitsHit": [
+          "EDGES"
+        ]
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 4
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000a"
+      ],
+      "direction": "both",
+      "maxHops": 2,
+      "maxNodes": 2,
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000a",
+            "depth": 0
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000b",
+            "depth": 1
+          }
+        ],
+        "edges": [
+          "0192f0c1-7a10-7001-8000-000000000001"
+        ],
+        "limitsHit": [
+          "NODES"
+        ]
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 4
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000a"
+      ],
+      "direction": "both",
+      "maxHops": 2,
+      "maxEdges": 1,
+      "maxNodes": 2,
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000a",
+            "depth": 0
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000b",
+            "depth": 1
+          }
+        ],
+        "edges": [
+          "0192f0c1-7a10-7001-8000-000000000001"
+        ],
+        "limitsHit": [
+          "NODES",
+          "EDGES"
+        ]
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 4
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000a",
+        "0192f0c1-7a10-7000-8000-00000000000b"
+      ],
+      "direction": "out",
+      "maxHops": 1,
+      "maxNodes": 1,
+      "expect": {
+        "error": "INVALID_ARGUMENT"
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "ledger": 4
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000f",
+      "target": "0192f0c1-7a10-7000-8000-00000000000a",
+      "mode": "static",
+      "maxHops": 6,
+      "expect": {
+        "path": null
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "ledger": 4
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000a",
+      "target": "0192f0c1-7a10-7000-8000-00000000000a",
+      "mode": "static",
+      "maxHops": 6,
+      "expect": {
+        "error": "INVALID_ARGUMENT"
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 5
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000a"
+      ],
+      "direction": "out",
+      "maxHops": 1,
+      "expect": {
+        "error": "VIEW_NOT_APPLIED"
+      }
+    }
+  ]
+}

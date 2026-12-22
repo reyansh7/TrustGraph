@@ -1,0 +1,131 @@
+{
+  "name": "F10 path tie-break",
+  "description": "The earlier arrival wins even though its ID is larger.",
+  "legend": {
+    "0192f0c1-7a10-7000-8000-00000000000a": "A",
+    "0192f0c1-7a10-7000-8000-00000000000b": "B",
+    "0192f0c1-7a10-7000-8000-00000000000c": "C",
+    "0192f0c1-7a10-7000-8000-00000000000d": "D",
+    "0192f0c1-7a10-7000-8000-00000000000e": "E",
+    "0192f0c1-7a10-7001-8000-000000000009": "e1 (10:00, larger ID)",
+    "0192f0c1-7a10-7001-8000-000000000001": "e2 (11:00, smaller ID)",
+    "0192f0c1-7a10-7001-8000-000000000003": "e3"
+  },
+  "events": [
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000001",
+      "streamId": "ledger",
+      "streamVersion": 1,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000009",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000a",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000b",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "100",
+        "occurredAt": "2027-01-01T10:00:00Z"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000002",
+      "streamId": "ledger",
+      "streamVersion": 2,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000001",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000a",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000b",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "100",
+        "occurredAt": "2027-01-01T11:00:00Z"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000003",
+      "streamId": "ledger",
+      "streamVersion": 3,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000003",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000b",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000c",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "100",
+        "occurredAt": "2027-01-01T12:00:00Z"
+      }
+    }
+  ],
+  "queries": [
+    {
+      "op": "path",
+      "view": {
+        "ledger": 3
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000a",
+      "target": "0192f0c1-7a10-7000-8000-00000000000c",
+      "mode": "temporal",
+      "maxHops": 6,
+      "expect": {
+        "path": [
+          "0192f0c1-7a10-7001-8000-000000000009",
+          "0192f0c1-7a10-7001-8000-000000000003"
+        ]
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "ledger": 3
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000a",
+      "target": "0192f0c1-7a10-7000-8000-00000000000c",
+      "mode": "static",
+      "maxHops": 6,
+      "expect": {
+        "path": [
+          "0192f0c1-7a10-7001-8000-000000000009",
+          "0192f0c1-7a10-7001-8000-000000000003"
+        ]
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "ledger": 3
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000a",
+      "target": "0192f0c1-7a10-7000-8000-00000000000c",
+      "mode": "temporal",
+      "maxHops": 6,
+      "fromUs": 1798799400000000,
+      "expect": {
+        "path": [
+          "0192f0c1-7a10-7001-8000-000000000001",
+          "0192f0c1-7a10-7001-8000-000000000003"
+        ]
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "ledger": 3
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000a",
+      "target": "0192f0c1-7a10-7000-8000-00000000000c",
+      "mode": "static",
+      "maxHops": 1,
+      "expect": {
+        "path": null
+      }
+    }
+  ]
+}

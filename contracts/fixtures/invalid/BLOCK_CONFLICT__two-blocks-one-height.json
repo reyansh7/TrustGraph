@@ -1,0 +1,84 @@
+{
+  "name": "two-blocks-one-height",
+  "description": "Must be rejected with BLOCK_CONFLICT.",
+  "legend": {},
+  "events": [
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000001",
+      "streamId": "chain:1",
+      "streamVersion": 1,
+      "type": "ChainSegmentApplied",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "retracted": [],
+        "added": [
+          {
+            "transferId": "77bd2b66-4182-5ea1-8595-abe481db685f",
+            "sourceAccountId": "c83a5429-c1ae-52fd-a179-8447c9818125",
+            "destinationAccountId": "5b936091-defa-5dde-a96a-64f7cbf6d1b5",
+            "assetId": "0192f0c1-7a10-7002-8000-000000000002",
+            "amountBaseUnits": "1",
+            "occurredAt": "2027-01-01T10:00:00Z",
+            "chain": {
+              "chainId": 1,
+              "blockNumber": "100",
+              "blockHash": "0x6bc839e5c6170317b06ec6ae24df2cafb0c25554dfd2ea9aa58ce5422f33912d",
+              "transactionHash": "0x92e2aa5bee01c41c9470e7cacd6484600988c8013e133bb21de0c2fd0f7f7a82",
+              "transactionIndex": 0,
+              "logIndex": 0
+            }
+          }
+        ],
+        "coverage": {
+          "added": [],
+          "retracted": []
+        },
+        "cursor": {
+          "blockNumber": "100",
+          "blockHash": "0x11ca0af768e6842e8ebaaccd2e85b530d47dd3126198efcc773581c85759f965"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000002",
+      "streamId": "chain:1",
+      "streamVersion": 2,
+      "type": "ChainSegmentApplied",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "retracted": [],
+        "added": [
+          {
+            "transferId": "069fe749-f79c-5ab3-b864-2e8f6aa04e20",
+            "sourceAccountId": "c83a5429-c1ae-52fd-a179-8447c9818125",
+            "destinationAccountId": "958e990c-bd41-5432-8048-7803414ec78d",
+            "assetId": "0192f0c1-7a10-7002-8000-000000000002",
+            "amountBaseUnits": "1",
+            "occurredAt": "2027-01-01T10:00:00Z",
+            "chain": {
+              "chainId": 1,
+              "blockNumber": "100",
+              "blockHash": "0x3088d96cd17496c35d0940e39847674fa71c69bc1799a69be1b5f085fc78a602",
+              "transactionHash": "0x3d23e5ae0bb6b6170942d725122a2187d3d58f2c3189d21cebaa8661aa8f0d64",
+              "transactionIndex": 0,
+              "logIndex": 1
+            }
+          }
+        ],
+        "coverage": {
+          "added": [],
+          "retracted": []
+        },
+        "cursor": {
+          "blockNumber": "100",
+          "blockHash": "0x11ca0af768e6842e8ebaaccd2e85b530d47dd3126198efcc773581c85759f965"
+        }
+      }
+    }
+  ],
+  "queries": []
+}

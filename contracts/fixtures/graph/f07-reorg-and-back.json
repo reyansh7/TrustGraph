@@ -1,0 +1,276 @@
+{
+  "name": "F07 reorg and back",
+  "description": "A block is orphaned, then canonical again.",
+  "legend": {
+    "c83a5429-c1ae-52fd-a179-8447c9818125": "A",
+    "5b936091-defa-5dde-a96a-64f7cbf6d1b5": "B",
+    "958e990c-bd41-5432-8048-7803414ec78d": "C",
+    "a64c5b6b-06be-534f-8014-53ae6358d7c2": "D",
+    "96a775b3-c745-5156-8b41-d684d63a9845": "E",
+    "77bd2b66-4182-5ea1-8595-abe481db685f": "c1",
+    "615ddeda-273c-5254-9b21-0d8f22dac6b8": "c2"
+  },
+  "events": [
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000001",
+      "streamId": "chain:1",
+      "streamVersion": 1,
+      "type": "ChainSegmentApplied",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "retracted": [],
+        "added": [
+          {
+            "transferId": "77bd2b66-4182-5ea1-8595-abe481db685f",
+            "sourceAccountId": "c83a5429-c1ae-52fd-a179-8447c9818125",
+            "destinationAccountId": "5b936091-defa-5dde-a96a-64f7cbf6d1b5",
+            "assetId": "0192f0c1-7a10-7002-8000-000000000002",
+            "amountBaseUnits": "10",
+            "occurredAt": "2027-01-01T10:00:00Z",
+            "chain": {
+              "chainId": 1,
+              "blockNumber": "100",
+              "blockHash": "0x6bc839e5c6170317b06ec6ae24df2cafb0c25554dfd2ea9aa58ce5422f33912d",
+              "transactionHash": "0x92e2aa5bee01c41c9470e7cacd6484600988c8013e133bb21de0c2fd0f7f7a82",
+              "transactionIndex": 0,
+              "logIndex": 0
+            }
+          }
+        ],
+        "coverage": {
+          "added": [],
+          "retracted": []
+        },
+        "cursor": {
+          "blockNumber": "100",
+          "blockHash": "0x6bc839e5c6170317b06ec6ae24df2cafb0c25554dfd2ea9aa58ce5422f33912d"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000002",
+      "streamId": "chain:1",
+      "streamVersion": 2,
+      "type": "ChainSegmentApplied",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "retracted": [
+          "77bd2b66-4182-5ea1-8595-abe481db685f"
+        ],
+        "added": [
+          {
+            "transferId": "615ddeda-273c-5254-9b21-0d8f22dac6b8",
+            "sourceAccountId": "c83a5429-c1ae-52fd-a179-8447c9818125",
+            "destinationAccountId": "958e990c-bd41-5432-8048-7803414ec78d",
+            "assetId": "0192f0c1-7a10-7002-8000-000000000002",
+            "amountBaseUnits": "10",
+            "occurredAt": "2027-01-01T10:00:00Z",
+            "chain": {
+              "chainId": 1,
+              "blockNumber": "100",
+              "blockHash": "0x3088d96cd17496c35d0940e39847674fa71c69bc1799a69be1b5f085fc78a602",
+              "transactionHash": "0x3d23e5ae0bb6b6170942d725122a2187d3d58f2c3189d21cebaa8661aa8f0d64",
+              "transactionIndex": 0,
+              "logIndex": 0
+            }
+          }
+        ],
+        "coverage": {
+          "added": [],
+          "retracted": []
+        },
+        "cursor": {
+          "blockNumber": "100",
+          "blockHash": "0x3088d96cd17496c35d0940e39847674fa71c69bc1799a69be1b5f085fc78a602"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000003",
+      "streamId": "chain:1",
+      "streamVersion": 3,
+      "type": "ChainSegmentApplied",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "retracted": [
+          "615ddeda-273c-5254-9b21-0d8f22dac6b8"
+        ],
+        "added": [
+          {
+            "transferId": "77bd2b66-4182-5ea1-8595-abe481db685f",
+            "sourceAccountId": "c83a5429-c1ae-52fd-a179-8447c9818125",
+            "destinationAccountId": "5b936091-defa-5dde-a96a-64f7cbf6d1b5",
+            "assetId": "0192f0c1-7a10-7002-8000-000000000002",
+            "amountBaseUnits": "10",
+            "occurredAt": "2027-01-01T10:00:00Z",
+            "chain": {
+              "chainId": 1,
+              "blockNumber": "100",
+              "blockHash": "0x6bc839e5c6170317b06ec6ae24df2cafb0c25554dfd2ea9aa58ce5422f33912d",
+              "transactionHash": "0x92e2aa5bee01c41c9470e7cacd6484600988c8013e133bb21de0c2fd0f7f7a82",
+              "transactionIndex": 0,
+              "logIndex": 0
+            }
+          }
+        ],
+        "coverage": {
+          "added": [],
+          "retracted": []
+        },
+        "cursor": {
+          "blockNumber": "100",
+          "blockHash": "0x6bc839e5c6170317b06ec6ae24df2cafb0c25554dfd2ea9aa58ce5422f33912d"
+        }
+      }
+    }
+  ],
+  "queries": [
+    {
+      "op": "neighbourhood",
+      "view": {
+        "chain:1": 1
+      },
+      "seeds": [
+        "c83a5429-c1ae-52fd-a179-8447c9818125"
+      ],
+      "direction": "out",
+      "maxHops": 1,
+      "expect": {
+        "nodes": [
+          {
+            "id": "c83a5429-c1ae-52fd-a179-8447c9818125",
+            "depth": 0
+          },
+          {
+            "id": "5b936091-defa-5dde-a96a-64f7cbf6d1b5",
+            "depth": 1
+          }
+        ],
+        "edges": [
+          "77bd2b66-4182-5ea1-8595-abe481db685f"
+        ]
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "chain:1": 2
+      },
+      "seeds": [
+        "c83a5429-c1ae-52fd-a179-8447c9818125"
+      ],
+      "direction": "out",
+      "maxHops": 1,
+      "expect": {
+        "nodes": [
+          {
+            "id": "c83a5429-c1ae-52fd-a179-8447c9818125",
+            "depth": 0
+          },
+          {
+            "id": "958e990c-bd41-5432-8048-7803414ec78d",
+            "depth": 1
+          }
+        ],
+        "edges": [
+          "615ddeda-273c-5254-9b21-0d8f22dac6b8"
+        ]
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "chain:1": 3
+      },
+      "seeds": [
+        "c83a5429-c1ae-52fd-a179-8447c9818125"
+      ],
+      "direction": "out",
+      "maxHops": 1,
+      "expect": {
+        "nodes": [
+          {
+            "id": "c83a5429-c1ae-52fd-a179-8447c9818125",
+            "depth": 0
+          },
+          {
+            "id": "5b936091-defa-5dde-a96a-64f7cbf6d1b5",
+            "depth": 1
+          }
+        ],
+        "edges": [
+          "77bd2b66-4182-5ea1-8595-abe481db685f"
+        ]
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "chain:1": 0
+      },
+      "seeds": [
+        "c83a5429-c1ae-52fd-a179-8447c9818125"
+      ],
+      "direction": "out",
+      "maxHops": 1,
+      "expect": {
+        "nodes": [
+          {
+            "id": "c83a5429-c1ae-52fd-a179-8447c9818125",
+            "depth": 0
+          }
+        ],
+        "edges": []
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 0
+      },
+      "seeds": [
+        "c83a5429-c1ae-52fd-a179-8447c9818125"
+      ],
+      "direction": "out",
+      "maxHops": 1,
+      "expect": {
+        "error": "INVALID_ARGUMENT"
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "chain:1": 4
+      },
+      "seeds": [
+        "c83a5429-c1ae-52fd-a179-8447c9818125"
+      ],
+      "direction": "out",
+      "maxHops": 1,
+      "expect": {
+        "error": "VIEW_NOT_APPLIED"
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 1,
+        "chain:1": 3
+      },
+      "seeds": [
+        "c83a5429-c1ae-52fd-a179-8447c9818125"
+      ],
+      "direction": "out",
+      "maxHops": 1,
+      "expect": {
+        "error": "VIEW_NOT_APPLIED"
+      }
+    }
+  ]
+}

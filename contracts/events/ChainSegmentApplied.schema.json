@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:trustgraph:events:ChainSegmentApplied",
+  "title": "ChainSegmentApplied payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "retracted",
+    "added",
+    "coverage",
+    "cursor"
+  ],
+  "properties": {
+    "retracted": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:trustgraph:events:common#/$defs/uuid"
+      },
+      "uniqueItems": true
+    },
+    "added": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:trustgraph:events:common#/$defs/chainTransfer"
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "added",
+        "retracted"
+      ],
+      "properties": {
+        "added": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "coverageId",
+              "address",
+              "fromBlock",
+              "toBlock"
+            ],
+            "properties": {
+              "coverageId": {
+                "$ref": "urn:trustgraph:events:common#/$defs/uuid"
+              },
+              "address": {
+                "$ref": "urn:trustgraph:events:common#/$defs/address"
+              },
+              "fromBlock": {
+                "$ref": "urn:trustgraph:events:common#/$defs/blockNumber"
+              },
+              "toBlock": {
+                "$ref": "urn:trustgraph:events:common#/$defs/blockNumber"
+              }
+            }
+          }
+        },
+        "retracted": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:trustgraph:events:common#/$defs/uuid"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "cursor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blockNumber",
+        "blockHash"
+      ],
+      "properties": {
+        "blockNumber": {
+          "$ref": "urn:trustgraph:events:common#/$defs/blockNumber"
+        },
+        "blockHash": {
+          "$ref": "urn:trustgraph:events:common#/$defs/hash32"
+        }
+      }
+    }
+  }
+}

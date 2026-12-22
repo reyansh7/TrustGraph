@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:trustgraph:events:RiskPolicyActivated",
+  "title": "RiskPolicyActivated payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "activationId",
+    "policyKey",
+    "majorVersion",
+    "minorVersion",
+    "definitionHash"
+  ],
+  "properties": {
+    "activationId": {
+      "$ref": "urn:trustgraph:events:common#/$defs/uuid"
+    },
+    "policyKey": {
+      "$ref": "urn:trustgraph:events:common#/$defs/name"
+    },
+    "majorVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "minorVersion": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "definitionHash": {
+      "$ref": "urn:trustgraph:events:common#/$defs/sha256"
+    }
+  }
+}

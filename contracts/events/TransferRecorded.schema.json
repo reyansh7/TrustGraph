@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:trustgraph:events:TransferRecorded",
+  "title": "TransferRecorded payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "transferId",
+    "sourceAccountId",
+    "destinationAccountId",
+    "assetId",
+    "amountBaseUnits",
+    "occurredAt"
+  ],
+  "properties": {
+    "transferId": {
+      "$ref": "urn:trustgraph:events:common#/$defs/uuid"
+    },
+    "sourceAccountId": {
+      "$ref": "urn:trustgraph:events:common#/$defs/uuid"
+    },
+    "destinationAccountId": {
+      "$ref": "urn:trustgraph:events:common#/$defs/uuid"
+    },
+    "assetId": {
+      "$ref": "urn:trustgraph:events:common#/$defs/uuid"
+    },
+    "amountBaseUnits": {
+      "$ref": "urn:trustgraph:events:common#/$defs/amount"
+    },
+    "occurredAt": {
+      "$ref": "urn:trustgraph:events:common#/$defs/time"
+    }
+  }
+}

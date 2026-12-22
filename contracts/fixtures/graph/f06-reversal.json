@@ -1,0 +1,214 @@
+{
+  "name": "F06 reversal",
+  "description": "The same data before and after the reversal applies.",
+  "legend": {
+    "0192f0c1-7a10-7000-8000-00000000000a": "A",
+    "0192f0c1-7a10-7000-8000-00000000000b": "B",
+    "0192f0c1-7a10-7000-8000-00000000000c": "C",
+    "0192f0c1-7a10-7000-8000-00000000000d": "D",
+    "0192f0c1-7a10-7000-8000-00000000000e": "E",
+    "0192f0c1-7a10-7001-8000-000000000001": "t1",
+    "0192f0c1-7a10-7001-8000-000000000002": "r1"
+  },
+  "events": [
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000001",
+      "streamId": "ledger",
+      "streamVersion": 1,
+      "type": "TransferRecorded",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000001",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000a",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000b",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "500",
+        "occurredAt": "2027-01-01T10:00:00Z"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "eventId": "0192f0c1-7a10-7003-8000-000000000002",
+      "streamId": "ledger",
+      "streamVersion": 2,
+      "type": "TransferReversed",
+      "recordedAt": "2027-01-01T12:00:00Z",
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "payload": {
+        "transferId": "0192f0c1-7a10-7001-8000-000000000002",
+        "sourceAccountId": "0192f0c1-7a10-7000-8000-00000000000b",
+        "destinationAccountId": "0192f0c1-7a10-7000-8000-00000000000a",
+        "assetId": "0192f0c1-7a10-7002-8000-000000000001",
+        "amountBaseUnits": "500",
+        "occurredAt": "2027-01-01T10:05:00Z",
+        "reversesTransferId": "0192f0c1-7a10-7001-8000-000000000001"
+      }
+    }
+  ],
+  "queries": [
+    {
+      "op": "path",
+      "view": {
+        "ledger": 1
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000a",
+      "target": "0192f0c1-7a10-7000-8000-00000000000b",
+      "mode": "temporal",
+      "maxHops": 6,
+      "expect": {
+        "path": [
+          "0192f0c1-7a10-7001-8000-000000000001"
+        ]
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "ledger": 2
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000a",
+      "target": "0192f0c1-7a10-7000-8000-00000000000b",
+      "mode": "temporal",
+      "maxHops": 6,
+      "expect": {
+        "path": null
+      }
+    },
+    {
+      "op": "path",
+      "view": {
+        "ledger": 2
+      },
+      "source": "0192f0c1-7a10-7000-8000-00000000000b",
+      "target": "0192f0c1-7a10-7000-8000-00000000000a",
+      "mode": "static",
+      "maxHops": 6,
+      "expect": {
+        "path": null
+      }
+    },
+    {
+      "op": "cycles",
+      "view": {
+        "ledger": 2
+      },
+      "account": "0192f0c1-7a10-7000-8000-00000000000a",
+      "maxLength": 6,
+      "windowUs": 86400000000,
+      "toleranceBps": null,
+      "expect": {
+        "cycles": []
+      }
+    },
+    {
+      "op": "cycles",
+      "view": {
+        "ledger": 2
+      },
+      "account": "0192f0c1-7a10-7000-8000-00000000000a",
+      "maxLength": 6,
+      "windowUs": 86400000000,
+      "toleranceBps": null,
+      "flags": [
+        "INCLUDE_REVERSED"
+      ],
+      "expect": {
+        "cycles": [
+          [
+            "0192f0c1-7a10-7001-8000-000000000001",
+            "0192f0c1-7a10-7001-8000-000000000002"
+          ]
+        ]
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 2
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000a"
+      ],
+      "direction": "both",
+      "maxHops": 1,
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000a",
+            "depth": 0
+          }
+        ],
+        "edges": []
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 2
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000a"
+      ],
+      "direction": "both",
+      "maxHops": 1,
+      "flags": [
+        "INCLUDE_REVERSED"
+      ],
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000a",
+            "depth": 0
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000b",
+            "depth": 1
+          }
+        ],
+        "edges": [
+          "0192f0c1-7a10-7001-8000-000000000001",
+          "0192f0c1-7a10-7001-8000-000000000002"
+        ],
+        "marks": {
+          "0192f0c1-7a10-7001-8000-000000000001": [
+            "REVERSED_IN_VIEW"
+          ],
+          "0192f0c1-7a10-7001-8000-000000000002": [
+            "IS_REVERSAL"
+          ]
+        }
+      }
+    },
+    {
+      "op": "neighbourhood",
+      "view": {
+        "ledger": 1
+      },
+      "seeds": [
+        "0192f0c1-7a10-7000-8000-00000000000a"
+      ],
+      "direction": "both",
+      "maxHops": 1,
+      "expect": {
+        "nodes": [
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000a",
+            "depth": 0
+          },
+          {
+            "id": "0192f0c1-7a10-7000-8000-00000000000b",
+            "depth": 1
+          }
+        ],
+        "edges": [
+          "0192f0c1-7a10-7001-8000-000000000001"
+        ],
+        "marks": {
+          "0192f0c1-7a10-7001-8000-000000000001": []
+        }
+      }
+    }
+  ]
+}
