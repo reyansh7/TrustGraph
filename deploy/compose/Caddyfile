@@ -1,0 +1,30 @@
+# TLS for both public addresses, from Caddy's own certificate authority: browsers must be told to trust its root
+# (docs/phases/milestones/p1-m7.md). Caddy replaces any X-Forwarded-* a client sends with what it saw itself.
+{
+	admin off
+	auto_https disable_redirects
+	skip_install_trust
+}
+
+https://localhost:8443 {
+	tls internal
+	reverse_proxy api:8080
+}
+
+# Only what signing in needs. The provider's administration, its master realm and the account pages are not
+# published.
+https://localhost:8444 {
+	tls internal
+	@signin path /realms/trustgraph/protocol/openid-connect/* /realms/trustgraph/login-actions/* /realms/trustgraph/.well-known/* /resources/*
+	handle @signin {
+		reverse_proxy keycloak:8080 {
+			# The provider believes what this proxy says about the request. Caddy replaces some of these itself and
+			# passes these two on as the caller wrote them.
+			header_up -X-Forwarded-Prefix
+			header_up -X-Forwarded-Port
+		}
+	}
+	handle {
+		respond 404
+	}
+}

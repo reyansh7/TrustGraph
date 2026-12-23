@@ -1,0 +1,5 @@
+/* Only the C interface leaves the library: no C++ symbol, ours or the standard library's. */
+{
+  global: tg_*;
+  local: *;
+};

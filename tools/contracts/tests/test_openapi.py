@@ -20,6 +20,12 @@ OPERATIONS = {
     ("get", "/api/v1/graph/neighborhood"),
     ("get", "/api/v1/graph/paths"),
     ("get", "/api/v1/graph/status"),
+    ("get", "/health/live"),
+    ("get", "/health/ready"),
+    ("get", "/auth/login"),
+    ("get", "/signin-oidc"),
+    ("post", "/auth/logout"),
+    ("get", "/api/v1/session"),
 }
 
 
@@ -74,6 +80,30 @@ class OpenApi(unittest.TestCase):
             del spec["paths"]["/api/v1/graph/status"]["get"]["responses"]["401"]
 
         self.assertIn("401", self.problems_after(change))
+
+    def test_only_health_and_sign_in_may_be_anonymous(self):
+        def change(spec):
+            spec["paths"]["/api/v1/graph/status"]["get"]["security"] = []
+
+        self.assertIn("anonymous", self.problems_after(change))
+
+    def test_a_health_endpoint_that_asks_for_a_token_is_reported(self):
+        def change(spec):
+            del spec["paths"]["/health/live"]["get"]["security"]
+
+        self.assertIn("/health/live", self.problems_after(change))
+
+    def test_a_session_operation_that_takes_a_token_is_reported(self):
+        def change(spec):
+            del spec["paths"]["/api/v1/session"]["get"]["security"]
+
+        self.assertIn("/api/v1/session", self.problems_after(change))
+
+    def test_signing_out_without_the_antiforgery_answer_is_reported(self):
+        def change(spec):
+            del spec["paths"]["/auth/logout"]["post"]["responses"]["403"]
+
+        self.assertIn("403", self.problems_after(change))
 
     def test_an_amount_that_differs_from_the_event_contract_is_reported(self):
         def change(spec):

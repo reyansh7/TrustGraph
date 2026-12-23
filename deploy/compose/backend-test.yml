@@ -1,0 +1,54 @@
+# Throwaway PostgreSQL for the .NET integration tests. No published ports, no stored data.
+#   docker compose -f deploy/compose/backend-test.yml run --rm --build tests
+#   docker compose -f deploy/compose/backend-test.yml down
+name: trustgraph-backend-test
+
+services:
+  db:
+    image: postgres:18@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
+    environment:
+      # A fixed value for a database that holds no data and that nothing outside this network can reach.
+      # Password authentication stays on, so the tests prove that the passwords `migrate` sets do work.
+      POSTGRES_PASSWORD: test-only-password
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      # Over TCP: during initialisation the server listens on its socket only, and would look ready too early.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+  tests:
+    build:
+      context: ../..
+      dockerfile: .devcontainer/Dockerfile
+    image: trustgraph-dev
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      TG_TEST_POSTGRES: Host=db;Username=postgres;Password=test-only-password
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+    volumes:
+      - ../..:/repository:ro
+    # A copy, so that no build output lands in the checkout and nothing built outside the container is used.
+    entrypoint:
+      - bash
+      - -ec
+      - |
+        mkdir /tmp/repository
+        cd /repository
+        tar --exclude=.git --exclude=build --exclude=bin --exclude=obj --exclude=TestResults -cf - . | tar -xf - -C /tmp/repository
+        cd /tmp/repository/engine
+        cmake --preset gcc
+        cmake --build --preset gcc
+        cd /tmp/repository/backend
+        dotnet restore --locked-mode TrustGraph.slnx
+        dotnet test --solution TrustGraph.slnx --no-restore
+
+networks:
+  default:
+    # The test container restores packages, so only the database is cut off from outside.
+    internal: false

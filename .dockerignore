@@ -1,0 +1,10 @@
+# Nothing built on the host, and no secret, goes into an image build.
+.git
+**/bin
+**/obj
+**/TestResults
+**/__pycache__
+engine/build
+deploy/compose/secrets
+deploy/compose/.secrets.*
+docs

@@ -56,6 +56,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0 # the compatibility check reads the base commit
           persist-credentials: false
       - run: |
           python3 -m venv "$RUNNER_TEMP/venv"
@@ -63,6 +64,9 @@ jobs:
       - run: '"$RUNNER_TEMP/venv/bin/python" -m unittest discover -s tools/contracts/tests'
       - run: '"$RUNNER_TEMP/venv/bin/python" tools/contracts/check_fixtures.py contracts/fixtures/graph'
       - run: '"$RUNNER_TEMP/venv/bin/python" tools/contracts/check_openapi.py'
+      - env:
+          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+        run: '"$RUNNER_TEMP/venv/bin/python" tools/contracts/check_compatibility.py "$BASE"'
 
   proto:
     runs-on: ubuntu-24.04
@@ -100,6 +104,26 @@ jobs:
           docker run --rm -v "$PWD":/workspace -w /workspace trustgraph-dev
           bash engine/tests/abi_check/compile.sh ${{ matrix.compiler.cc }} ${{ matrix.compiler.cxx }}
 
+  engine:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+        preset: [gcc, clang, asan]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -f .devcontainer/Dockerfile -t trustgraph-dev .
+      # The container's user cannot write to the runner's checkout, so the engine is built in a copy.
+      - run: >-
+          docker run --rm -v "$PWD":/workspace:ro -e PRESET=${{ matrix.preset }} trustgraph-dev
+          bash -c 'cp -r /workspace/engine /workspace/.clang-format /tmp/ && cd /tmp/engine &&
+          clang-format --dry-run -Werror src/*.cpp src/*.hpp tests/*.cpp tests/*.hpp tests/*.c include/trustgraph/tg.h &&
+          cmake --preset "$PRESET" && cmake --build --preset "$PRESET" && ctest --preset "$PRESET"'
+
   sql:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -108,3 +132,57 @@ jobs:
         with:
           persist-credentials: false
       - run: docker compose -f deploy/compose/contracts-test.yml run --rm sql-tests
+
+  # The engine library, the .NET solution and its tests against a real PostgreSQL, on both architectures.
+  backend:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker compose -f deploy/compose/backend-test.yml run --rm --build tests
+
+  # The reference Compose stack as it would be deployed: built, scanned and driven from outside, on both architectures.
+  stack:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: deploy/compose/init-secrets.sh
+      - run: docker compose -f deploy/compose/compose.yml up -d --build --wait
+      # --failures is the only check that a worker joining late is found.
+      - run: python3 tools/e2e/e2e.py --failures
+      - if: failure()
+        run: |
+          docker compose -f deploy/compose/compose.yml ps -a
+          docker compose -f deploy/compose/compose.yml logs --tail 100 api graph migrate
+
+  # A bill of materials and a vulnerability scan of the images the stack builds.
+  images:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: deploy/compose/init-secrets.sh # Compose reads the files before it builds anything
+      - run: docker compose -f deploy/compose/compose.yml build
+      - run: |
+          bash tools/ci/install-tool.sh trivy "$RUNNER_TEMP/bin"
+          bash tools/ci/install-tool.sh syft "$RUNNER_TEMP/bin"
+      - run: bash tools/ci/scan-images.sh "$RUNNER_TEMP/bin"

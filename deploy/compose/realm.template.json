@@ -1,0 +1,120 @@
+{
+  "realm": "trustgraph",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "bruteForceProtected": true,
+  "accessTokenLifespan": 300,
+  "roles": {
+    "realm": [
+      { "name": "ingest", "description": "May record data." },
+      { "name": "analyst", "description": "May read the graph." }
+    ]
+  },
+  "scopeMappings": [
+    { "client": "trustgraph-web", "roles": ["ingest", "analyst"] },
+    { "client": "trustgraph-cli", "roles": ["ingest", "analyst"] }
+  ],
+  "clients": [
+    {
+      "clientId": "admin-cli",
+      "enabled": false
+    },
+    {
+      "clientId": "trustgraph-web",
+      "name": "Browser sign-in",
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "@@web_client_secret@@",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false,
+      "redirectUris": ["https://localhost:8443/signin-oidc"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "https://localhost:8443/"
+      },
+      "protocolMappers": [
+        {
+          "name": "roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "false",
+            "userinfo.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "trustgraph-cli",
+      "name": "Machine client",
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "@@cli_client_secret@@",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": false,
+      "protocolMappers": [
+        {
+          "name": "roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "name": "api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "trustgraph-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-trustgraph-cli",
+      "enabled": true,
+      "serviceAccountClientId": "trustgraph-cli",
+      "realmRoles": ["ingest", "analyst"]
+    },
+    {
+      "username": "ingrid",
+      "enabled": true,
+      "firstName": "Ingrid",
+      "lastName": "Test",
+      "email": "ingrid@example.test",
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "@@ingrid_password@@", "temporary": false }],
+      "realmRoles": ["ingest", "analyst"]
+    },
+    {
+      "username": "rana",
+      "enabled": true,
+      "firstName": "Rana",
+      "lastName": "Test",
+      "email": "rana@example.test",
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "@@rana_password@@", "temporary": false }],
+      "realmRoles": ["analyst"]
+    }
+  ]
+}

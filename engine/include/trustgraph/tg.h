@@ -31,6 +31,9 @@ extern "C" {
 
 #define TG_ABI_MAJOR 1u
 #define TG_ABI_MINOR 0u
+/* A library that does not yet export every function below reports this instead, so a caller built for
+ * TG_ABI_MAJOR.TG_ABI_MINOR refuses it. See abi.md section 1. */
+#define TG_ABI_PARTIAL ((0u << 16) | 1u)
 
 typedef int32_t tg_status;
 enum {

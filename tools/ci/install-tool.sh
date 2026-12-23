@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Downloads a pinned release of a CI tool and checks its SHA-256 before using it.
-# Usage: install-tool.sh <gitleaks|actionlint> <destination directory>
+# Usage: install-tool.sh <gitleaks|actionlint|trivy|syft> <destination directory>
 set -euo pipefail
 
 tool="${1:?usage: install-tool.sh <tool> <destination>}"
@@ -26,6 +26,19 @@ case "$tool-$arch" in
   actionlint-arm64)
     url=$github/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_arm64.tar.gz
     sum=325e971b6ba9bfa504672e29be93c24981eeb1c07576d730e9f7c8805afff0c6 ;;
+  # Trivy 0.69.4 was a malicious release (GHSA-69fq-xp46-6x23). Verify any new version before raising this.
+  trivy-amd64)
+    url=$github/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz
+    sum=c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6 ;;
+  trivy-arm64)
+    url=$github/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-ARM64.tar.gz
+    sum=fd74c0251b136a68532f1cdbe38c3a52c2da1b4f11b0b81f643babfbc36ca595 ;;
+  syft-amd64)
+    url=$github/anchore/syft/releases/download/v1.58.0/syft_1.58.0_linux_amd64.tar.gz
+    sum=8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8 ;;
+  syft-arm64)
+    url=$github/anchore/syft/releases/download/v1.58.0/syft_1.58.0_linux_arm64.tar.gz
+    sum=3d9c44f7ce58599d3bd81461dfec1db79d0df5590485376831b079896448b1e2 ;;
   *) echo "unknown tool: $tool" >&2; exit 1 ;;
 esac
 

@@ -1,6 +1,6 @@
 # ADR 0022: Public repository under Apache-2.0
 
-- **Status:** Accepted 2026-12-22; second developer's review pending
+- **Status:** Licence choice superseded by [ADR 0036](0036-proprietary-licence.md) on 2026-12-22; the repository stays public
 - **Evidence:** Free branch protection on public repositories verified. ARM64 CI runs
 - **Source:** Phase 0 plan D4
 

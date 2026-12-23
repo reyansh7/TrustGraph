@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Where the engine library was built. The image build and other presets override it. -->
+    <EngineBuildDir Condition="'$(EngineBuildDir)' == ''">$(MSBuildThisFileDirectory)../../../engine/build/gcc</EngineBuildDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(EngineBuildDir)/libtrustgraph.so" Link="libtrustgraph.so" CopyToOutputDirectory="PreserveNewest"
+          Condition="Exists('$(EngineBuildDir)/libtrustgraph.so')" />
+    <InternalsVisibleTo Include="TrustGraph.UnitTests" />
+  </ItemGroup>
+</Project>

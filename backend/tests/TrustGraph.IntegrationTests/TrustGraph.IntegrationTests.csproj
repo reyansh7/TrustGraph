@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <EngineBuildDir Condition="'$(EngineBuildDir)' == ''">$(MSBuildThisFileDirectory)../../../engine/build/gcc</EngineBuildDir>
+    <!-- Test names are sentences with underscores. -->
+    <NoWarn>$(NoWarn);CA1707</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The services under test are web applications. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/TrustGraph.Api/TrustGraph.Api.csproj" Aliases="global,api" />
+    <ProjectReference Include="../../src/TrustGraph.Infrastructure/TrustGraph.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/TrustGraph.Cli/TrustGraph.Cli.csproj" />
+    <ProjectReference Include="../../src/TrustGraph.Contracts/TrustGraph.Contracts.csproj" />
+    <ProjectReference Include="../../src/TrustGraph.GraphWorker/TrustGraph.GraphWorker.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The engine with a failing statistics call, for the tests that need native code to report an error. -->
+    <None Include="$(EngineBuildDir)/faulty/libtrustgraph.so" Link="faulty/libtrustgraph.so"
+          CopyToOutputDirectory="PreserveNewest" Condition="Exists('$(EngineBuildDir)/faulty/libtrustgraph.so')" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

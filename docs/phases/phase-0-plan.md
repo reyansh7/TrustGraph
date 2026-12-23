@@ -7,7 +7,7 @@
 - **Claude writes** the code, configuration, contracts, documentation and automated tests. **The two developers review, test and study.** This replaces the A and B authoring split below; read A and B as review focus areas.
 - **One milestone at a time.** Each ends with notes in `docs/phases/milestones/` covering what was built and why, the concepts, the design decisions, code structure and flow, technologies and patterns, how to test and debug it, and its limits. The next milestone starts only after both developers approve.
 - **The developers control Git and GitHub:** commit messages, author identity, branch names, pull requests, worktrees, merges and repository settings. Changes are left uncommitted for review; every `Commit` step, branch name and GitHub settings step below is a suggestion for a developer to carry out. Authors and contributors are the human developers only, with no co-author trailers for any AI tool.
-- The repository is [reyansh7/TrustGraph](https://github.com/reyansh7/TrustGraph): public, Apache-2.0, developed in WSL at `~/dev/TrustGraph`.
+- The repository is [reyansh7/TrustGraph](https://github.com/reyansh7/TrustGraph): public, Apache-2.0, developed in WSL at `~/dev/TrustGraph`. (The licence was replaced on 22 December 2026: [ADR 0036](../adr/0036-proprietary-licence.md).)
 
 **Goal:** agree what every piece of data means, and prove the agreement with machine-checked contracts, before any product code exists.
 
@@ -761,7 +761,7 @@ Writing exact contracts exposed points v1.2 left open or worded too loosely. App
 
 | Question | Decision |
 |---|---|
-| Visibility and licence | public, Apache-2.0 |
+| Visibility and licence | public, Apache-2.0; licence replaced by [ADR 0036](../adr/0036-proprietary-licence.md) |
 | Repository and location | `reyansh7/TrustGraph`, at `~/dev/TrustGraph` in WSL (this replaces `trust-graph` in the paths below and above) |
 | Who writes | Claude implements; the developers review, test and study |
 | Dependencies | approved: `jsonschema`, `openapi-spec-validator`, `buf`, `gitleaks`, `actionlint`, and container images for the .NET 10 SDK, PostgreSQL 18 and Python |

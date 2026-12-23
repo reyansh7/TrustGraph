@@ -7,6 +7,7 @@ Each record says what was decided, why, what was rejected and what would change 
 - Records 0001 to 0018 restate approved decisions. The architecture mostly names the rejected alternatives without saying why, so many "Why not" reasons are new here. Challenge them.
 - Every "Reverse this if" line is a first draft for the reviewers to sharpen.
 - Records 0029 to 0034 were found while completing Phase 0. One developer approved them on 22 December 2026. The second developer's approval is still needed, as it is for any change to the architecture.
+- Record 0035 holds the Phase 1 changes to the baseline, and record 0036 changes the licence. Both need the second developer too.
 
 The **Evidence** column uses four labels:
 
@@ -48,7 +49,7 @@ Do not rewrite an accepted record. Add a new one with the next number that says 
 | [0019](0019-contract-first.md) | Contracts before implementation | Judgement |
 | [0020](0020-dev-container-ubuntu-24-04.md) | Dev container on Ubuntu 24.04 | Built and checked in CI on amd64 and ARM64 |
 | [0021](0021-one-repository-on-linux-filesystem.md) | One repository, on a Linux filesystem | In use since M0 |
-| [0022](0022-public-repository.md) | Public repository under Apache-2.0 | Free branch protection on public repositories verified. ARM64 CI runs |
+| [0022](0022-public-repository.md) | Public repository under Apache-2.0 (licence replaced by 0036) | Free branch protection on public repositories verified. ARM64 CI runs |
 | [0023](0023-trunk-based-flow.md) | Short-lived branches off main | Judgement. Branch protection is intended and not yet confirmed as set up |
 | [0024](0024-narrow-c-abi.md) | A narrow C interface to the engine | Judgement. The header is compiled and checked from M4 |
 | [0025](0025-fixtures-are-events-plus-answers.md) | Fixtures are events plus expected answers | Judgement. Fixtures are executed from Phase 2 |
@@ -61,3 +62,5 @@ Do not rewrite an accepted record. Add a new one with the next number that says 
 | [0032](0032-database-enforces-history.md) | The database enforces history and reversal rules | Verified on PostgreSQL 18.7 |
 | [0033](0033-abi-completion.md) | Completing the engine interface | Header compiled; behaviour from Phase 2 |
 | [0034](0034-proof-of-age-before-anchors.md) | Proof of age for checkpoints before anchors exist | Judgement |
+| [0035](0035-phase-1-baseline-changes.md) | Phase 1: sign-in endpoints, early migrations, key scope, partial engine version, worker lookup, trusted proxy, proxy built from source | Judgement. Tested as each is built |
+| [0036](0036-proprietary-licence.md) | Proprietary licence, repository stays public | GitHub and CodeQL terms read |

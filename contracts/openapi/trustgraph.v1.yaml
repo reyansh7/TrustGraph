@@ -7,14 +7,16 @@ info:
     Money is a string of base units. Times are UTC with at most six fraction digits. See
     docs/architecture/data-representation.md.
 
-    Browsers authenticate with a session cookie and send an antiforgery token on every unsafe request.
-    Machine clients send a bearer token. Every operation is denied unless the role named in
-    `x-required-role` is held. The one exception is named by `x-also-allowed-for-own-records`.
+    Browsers authenticate with a session cookie and send an antiforgery token on every unsafe request, in
+    `X-CSRF-Token`, together with their `Origin`. Machine clients send a bearer token; a request with an
+    `Authorization` header is judged by that header alone. Every operation is denied unless the role named in
+    `x-required-role` is held. The one exception is named by `x-also-allowed-for-own-records`. Health and the
+    sign-in steps need no authentication, and the two operations on the session itself need a session but no role.
 
     Every error is an RFC 9457 problem with a `traceId`.
   license:
-    name: Apache-2.0
-    identifier: Apache-2.0
+    name: Proprietary, all rights reserved
+    identifier: LicenseRef-TrustGraph-Proprietary
 servers:
   - url: /
 security:
@@ -45,6 +47,7 @@ paths:
         "409": { $ref: "#/components/responses/Conflict" }
         "413": { $ref: "#/components/responses/TooLarge" }
         "429": { $ref: "#/components/responses/RateLimited" }
+        "503": { $ref: "#/components/responses/Unavailable" }
 
   /api/v1/accounts:
     post:
@@ -325,6 +328,90 @@ paths:
         "429": { $ref: "#/components/responses/RateLimited" }
         "503": { $ref: "#/components/responses/Unavailable" }
 
+  /health/live:
+    get:
+      operationId: getLiveness
+      summary: The process answers. It depends on nothing else.
+      security: []
+      responses:
+        "200": { description: Live. }
+
+  /health/ready:
+    get:
+      operationId: getReadiness
+      summary: The API can reach its database. It does not depend on a graph worker.
+      security: []
+      responses:
+        "200": { description: Ready. }
+        "503":
+          description: The database cannot be reached.
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+
+  /auth/login:
+    get:
+      operationId: startSignIn
+      summary: Sends the browser to the identity provider.
+      security: []
+      parameters:
+        - name: returnUrl
+          in: query
+          description: A path on this site to come back to. Anything else is replaced by `/`.
+          schema: { type: string }
+      responses:
+        "302": { description: To the identity provider. }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+
+  /signin-oidc:
+    get:
+      operationId: finishSignIn
+      summary: Where the identity provider sends the browser back. It starts a new session.
+      security: []
+      parameters:
+        - { name: code, in: query, schema: { type: string } }
+        - { name: state, in: query, schema: { type: string } }
+      responses:
+        "302": { description: Signed in. To the page asked for. }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+
+  /auth/logout:
+    post:
+      operationId: signOut
+      summary: Ends the session on the server. The page then sends the browser to `logoutUrl`.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: "#/components/parameters/CsrfToken"
+      responses:
+        "200":
+          description: Signed out.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SignedOut" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+
+  /api/v1/session:
+    get:
+      operationId: getSession
+      summary: Who is signed in, and the antiforgery token to send with unsafe requests.
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: The current session.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Session" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+
 components:
   securitySchemes:
     bearerToken:
@@ -337,6 +424,12 @@ components:
       name: __Host-session
 
   parameters:
+    CsrfToken:
+      name: X-CSRF-Token
+      in: header
+      required: true
+      description: The `antiforgeryToken` of this session.
+      schema: { type: string }
     IdempotencyKey:
       name: Idempotency-Key
       in: header
@@ -414,12 +507,30 @@ components:
         Retry-After: { schema: { type: integer, minimum: 0 } }
       content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
     Unavailable:
-      description: No graph worker can answer at the requested watermark. This is never an empty graph.
+      description: |
+        Something behind the API cannot answer just now: the database, the identity provider or every graph worker. An unavailable
+        graph is never answered as an empty one.
       headers:
         Retry-After: { schema: { type: integer, minimum: 0 } }
       content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
 
   schemas:
+    Session:
+      type: object
+      required: [subject, issuer, roles, antiforgeryToken]
+      properties:
+        subject: { type: string }
+        issuer: { type: string }
+        name: { type: [string, "null"] }
+        roles: { type: array, items: { type: string } }
+        antiforgeryToken: { type: string }
+    SignedOut:
+      type: object
+      required: [logoutUrl]
+      properties:
+        logoutUrl:
+          type: [string, "null"]
+          description: The identity provider's sign-out address, where its own session ends too.
     Uuid:
       type: string
       format: uuid

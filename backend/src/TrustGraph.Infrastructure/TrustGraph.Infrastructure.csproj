@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The reference schema itself, not a copy: the first migration runs it unchanged. -->
+    <EmbeddedResource Include="../../../contracts/sql/001_core.sql" LogicalName="001_core.sql" Link="001_core.sql" />
+    <InternalsVisibleTo Include="TrustGraph.IntegrationTests" />
+  </ItemGroup>
+</Project>

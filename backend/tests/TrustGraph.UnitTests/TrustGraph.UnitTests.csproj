@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Test names are sentences with underscores. -->
+    <NoWarn>$(NoWarn);CA1707</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/TrustGraph.Infrastructure/TrustGraph.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/TrustGraph.Native/TrustGraph.Native.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../contracts/vectors/hashes.json" Link="vectors/hashes.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <!-- A missing engine library is a failure with instructions, never a skipped test. -->
+  <Target Name="RequireEngineLibrary" AfterTargets="Build">
+    <Error Condition="!Exists('$(OutDir)libtrustgraph.so')"
+           Text="The engine library is missing. Build it first: (cd engine &amp;&amp; cmake --preset gcc &amp;&amp; cmake --build --preset gcc)" />
+  </Target>
+</Project>

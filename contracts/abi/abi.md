@@ -2,7 +2,7 @@
 
 The C interface between the .NET backend and the C++ engine. [`tg.h`](../../engine/include/trustgraph/tg.h) fixes the types and layout; this file fixes what the functions do. What queries mean is in [graph semantics](../../docs/architecture/graph-semantics.md).
 
-Records: [0024](../../docs/adr/0024-narrow-c-abi.md), [0033](../../docs/adr/0033-abi-completion.md). No engine exists yet: Phase 1 implements the first function, Phase 2 the rest.
+Records: [0024](../../docs/adr/0024-narrow-c-abi.md), [0033](../../docs/adr/0033-abi-completion.md). Phase 1 implements five functions (version, layout, create, destroy, statistics); Phase 2 the rest ([0035](../../docs/adr/0035-phase-1-baseline-changes.md)).
 
 ## 1. Layout and versions
 
@@ -12,6 +12,7 @@ Records: [0024](../../docs/adr/0024-narrow-c-abi.md), [0033](../../docs/adr/0033
 - Parameter and output structs begin with `struct_size` and `struct_version`. ABI 1.0 knows version 1 only, with `struct_size` equal to the size in the header. Another version is `TG_VERSION_MISMATCH`; a wrong size is `TG_INVALID_ARGUMENT`.
 - Array elements carry no size. They are checked once, at startup, with `tg_layout_info`.
 - `tg_abi_version` returns `(major << 16) | minor`. A caller requires its own major version and a minor version no older than its own. A minor version only adds.
+- A library that does not yet export every function reports `TG_ABI_PARTIAL` (0.1) instead. A caller of a partial library requires exactly that version.
 
 `tg_layout_info` writes 125 `uint32` values: for each of the 18 structs in the order the header asserts sizes (`tg_id` first, `tg_stats` last), its size, then its member offsets in the order the header asserts them. `tg_id` contributes its size only. `*count` is always set; a `capacity` below it gives `TG_BUFFER_TOO_SMALL` and writes nothing else.
 

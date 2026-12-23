@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" />
+    <PackageReference Include="Grpc.Net.ClientFactory" />
+    <PackageReference Include="Grpc.Tools">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Generated from the contract itself at every build; no copy of it lives here. -->
+    <Protobuf Include="../../../contracts/proto/trustgraph/v1/graph_query.proto"
+              ProtoRoot="../../../contracts/proto" GrpcServices="Both" />
+  </ItemGroup>
+</Project>

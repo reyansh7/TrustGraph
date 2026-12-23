@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" />
+    <PackageReference Include="Grpc.Net.ClientFactory" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TrustGraph.Contracts/TrustGraph.Contracts.csproj" />
+    <ProjectReference Include="../TrustGraph.Infrastructure/TrustGraph.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

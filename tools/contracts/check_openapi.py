@@ -15,6 +15,12 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SPEC = ROOT / "contracts/openapi/trustgraph.v1.yaml"
 COMMON = ROOT / "contracts/events/common.schema.json"
 METHODS = ("get", "post", "put", "patch", "delete")
+# The only operations anyone may call without signing in: probes that say nothing about the data, and the two
+# steps of signing in.
+ANONYMOUS = ("/health/live", "/health/ready", "/auth/login", "/signin-oidc")
+# About the browser's session itself: any signed-in user, by cookie only. Repeating a sign-out changes nothing,
+# so it takes no idempotency key.
+SESSION = ("/api/v1/session", "/auth/logout")
 # Request bodies are closed so that a misspelled field is an error, not silently ignored.
 REQUEST_SCHEMAS = ("EntityCreate", "AccountCreate", "RelationshipCreate", "TransferCreate", "TransferBatch",
                    "ReversalCreate")
@@ -36,13 +42,22 @@ def resolve(spec, node):
 def operation_problems(spec, path, method, operation):
     name = f"{method.upper()} {path}"
     parameters = [resolve(spec, p) for p in operation.get("parameters", [])]
-    if method == "post" and not any(p["name"] == "Idempotency-Key" and p.get("required") for p in parameters):
+    if method == "post" and path not in SESSION and not any(p["name"] == "Idempotency-Key" and p.get("required") for p in parameters):
         yield f"{name}: no required Idempotency-Key header"
-    if "x-required-role" not in operation:
-        yield f"{name}: no x-required-role"
-    for status in ("401", "403"):
-        if status not in operation["responses"]:
-            yield f"{name}: does not document {status}"
+    if path in ANONYMOUS:
+        if operation.get("security") != []:
+            yield f"{name}: open to all, so it must set security: []"
+    else:
+        if operation.get("security") == []:
+            yield f"{name}: only health and sign-in may be anonymous"
+        if path in SESSION:
+            if operation.get("security") != [{"sessionCookie": []}]:
+                yield f"{name}: takes the session cookie and nothing else"
+        elif "x-required-role" not in operation:
+            yield f"{name}: no x-required-role"
+        for status in ("401", "403"):
+            if status not in operation["responses"]:
+                yield f"{name}: does not document {status}"
     for status, response in operation["responses"].items():
         if str(status)[0] not in "45":
             continue

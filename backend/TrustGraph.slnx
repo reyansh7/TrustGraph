@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TrustGraph.Api/TrustGraph.Api.csproj" />
+    <Project Path="src/TrustGraph.Cli/TrustGraph.Cli.csproj" />
+    <Project Path="src/TrustGraph.Contracts/TrustGraph.Contracts.csproj" />
+    <Project Path="src/TrustGraph.GraphWorker/TrustGraph.GraphWorker.csproj" />
+    <Project Path="src/TrustGraph.Infrastructure/TrustGraph.Infrastructure.csproj" />
+    <Project Path="src/TrustGraph.Native/TrustGraph.Native.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TrustGraph.IntegrationTests/TrustGraph.IntegrationTests.csproj" />
+    <Project Path="tests/TrustGraph.UnitTests/TrustGraph.UnitTests.csproj" />
+  </Folder>
+</Solution>

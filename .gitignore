@@ -3,6 +3,7 @@ build/
 bin/
 obj/
 node_modules/
+TestResults/
 __pycache__/
 
 # Secrets never belong in the repository
@@ -12,3 +13,5 @@ __pycache__/
 *.key
 *.pfx
 secrets/
+# left behind if init-secrets.sh is killed
+.secrets.*/
